@@ -1,0 +1,285 @@
+/* ============================================================
+   Emil & Shannen — renders every section from content.js
+   ============================================================ */
+(function () {
+  var W = window.WEDDING;
+  if (!W) return;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var setText = function (id, value) { var el = $(id); if (el && value != null) el.textContent = value; };
+  var fill = function (id, items) {
+    var el = $(id);
+    if (!el) return;
+    el.innerHTML = '';
+    (items || []).forEach(function (text) {
+      var li = document.createElement('li');
+      li.textContent = text;
+      el.appendChild(li);
+    });
+  };
+
+  /* ---------- cover + invitation ---------- */
+  setText('coverGroom', W.couple.groomShort);
+  setText('coverBride', W.couple.brideShort);
+  setText('coverDate', W.wedding.dateLong);
+  setText('invGroom', W.couple.groomShort);
+  setText('invBride', W.couple.brideShort);
+  setText('dbMonth', W.wedding.monthShort);
+  setText('dbDay', W.wedding.day);
+  setText('dbYear', W.wedding.year);
+  setText('dbTimeWords', W.wedding.timeWords);
+  setText('dbTimeShort', W.wedding.timeShort);
+  setText('dbTimezone', W.wedding.timezone);
+  setText('ceremonyName', W.ceremony.name);
+  setText('ceremonyAddr', W.ceremony.address);
+  setText('receptionLabel', W.reception.label);
+  setText('receptionName', W.reception.name);
+  setText('receptionAddr', W.reception.address);
+
+  /* ---------- countdown labels ---------- */
+  setText('cdTime', W.wedding.timeShort);
+  setText('cdDate', W.wedding.dateLong);
+
+  /* ---------- parents + sponsors ---------- */
+  setText('groomParentsLabel', W.parents.groomLabel);
+  setText('brideParentsLabel', W.parents.brideLabel);
+  fill('groomParents', W.parents.groom);
+  fill('brideParents', W.parents.bride);
+  fill('principalLeft', W.principalSponsors.left);
+  fill('principalRight', W.principalSponsors.right);
+
+  var secondary = $('secondary');
+  if (secondary) {
+    secondary.innerHTML = '';
+    W.secondarySponsors.forEach(function (group) {
+      var wrap = document.createElement('div');
+      wrap.className = 'secondary__group';
+      var label = document.createElement('p');
+      label.className = 'label';
+      label.textContent = group.group;
+      var ul = document.createElement('ul');
+      ul.className = 'names';
+      group.names.forEach(function (name) {
+        var li = document.createElement('li');
+        li.textContent = name;
+        ul.appendChild(li);
+      });
+      wrap.appendChild(label);
+      wrap.appendChild(ul);
+      secondary.appendChild(wrap);
+    });
+  }
+
+  /* ---------- entourage ---------- */
+  setText('bestManLabel', W.entourage.bestMan.label);
+  setText('bestManName', W.entourage.bestMan.name);
+  setText('maidLabel', W.entourage.maidOfHonor.label);
+  setText('maidName', W.entourage.maidOfHonor.name);
+  setText('groomsmenLabel', W.entourage.groomsmenLabel);
+  setText('bridesmaidsLabel', W.entourage.bridesmaidsLabel);
+  fill('groomsmen', W.entourage.groomsmen);
+  fill('bridesmaids', W.entourage.bridesmaids);
+  setText('flowerGirlsLabel', W.entourage.flowerGirlsLabel);
+  fill('flowerGirls', W.entourage.flowerGirls);
+
+  var bearers = $('bearers');
+  if (bearers) {
+    bearers.innerHTML = '';
+    W.entourage.bearers.forEach(function (bearer) {
+      var div = document.createElement('div');
+      var label = document.createElement('p');
+      label.className = 'label';
+      label.textContent = bearer.label;
+      var name = document.createElement('p');
+      name.className = 'name-lg';
+      name.textContent = bearer.name;
+      div.appendChild(label);
+      div.appendChild(name);
+      bearers.appendChild(div);
+    });
+  }
+
+  /* ---------- details ---------- */
+  setText('detailsHeading', W.details.heading);
+  setText('detailsSub', W.details.headingSub);
+  setText('detailsIntro', W.details.intro);
+  setText('motifLabel', W.details.motifLabel);
+  setText('motifValue', W.details.motif);
+
+  var swatches = $('swatches');
+  if (swatches) {
+    swatches.innerHTML = '';
+    W.details.swatches.forEach(function (color) {
+      var chip = document.createElement('span');
+      chip.style.background = color;
+      swatches.appendChild(chip);
+    });
+  }
+
+  setText('dressTitle', W.details.dressCode.title);
+  setText('dressFormality', W.details.dressCode.formality);
+  setText('dressNote', W.details.dressCode.note);
+  var dressGroups = $('dressGroups');
+  if (dressGroups) {
+    dressGroups.innerHTML = '';
+    W.details.dressCode.groups.forEach(function (group) {
+      var row = document.createElement('div');
+      var dt = document.createElement('dt');
+      dt.textContent = group.label;
+      var dd = document.createElement('dd');
+      dd.textContent = group.text;
+      row.appendChild(dt);
+      row.appendChild(dd);
+      dressGroups.appendChild(row);
+    });
+  }
+  setText('giftsTitle', W.details.gifts.title);
+  setText('giftsText', W.details.gifts.text);
+  setText('timelineLabel', W.details.timelineLabel);
+
+  var ICONS = {
+    rings: '<svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M9 9l2-3 2 3"/></svg>',
+    camera: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-2.5h5L16 7"/></svg>',
+    snack: '<svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 2-2M13 7c0-1.5 1-2 2-2"/></svg>',
+    plate: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>',
+    music: '<svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10 17V7l10-2v10"/></svg>'
+  };
+  var timeline = $('timeline');
+  if (timeline) {
+    timeline.innerHTML = '';
+    W.details.timeline.forEach(function (item) {
+      var li = document.createElement('li');
+      var icon = document.createElement('span');
+      icon.className = 'timeline__icon';
+      icon.innerHTML = ICONS[item.icon] || ICONS.rings;
+      var label = document.createElement('span');
+      label.className = 'timeline__label';
+      label.textContent = item.label;
+      li.appendChild(icon);
+      li.appendChild(label);
+      if (item.time) {
+        var time = document.createElement('span');
+        time.className = 'timeline__time';
+        time.textContent = item.time;
+        li.appendChild(time);
+      }
+      timeline.appendChild(li);
+    });
+  }
+
+  /* ---------- rsvp ---------- */
+  setText('closingLine', W.closing.line);
+  setText('closingNote', W.closing.note);
+  setText('rsvpDeadline', W.rsvp.deadline);
+  setText('rsvpSubNote', W.rsvp.note);
+
+  var rsvpBtn = $('rsvpBtn');
+  if (rsvpBtn) {
+    rsvpBtn.href = W.rsvp.url;
+    rsvpBtn.textContent = W.rsvp.label;
+  }
+
+  var seatLine = $('seatLine');
+  if (seatLine) {
+    if (W.seatLine.enabled && W.seatLine.seats) {
+      seatLine.textContent = 'We have reserved ' + W.seatLine.seats + ' seat/s for you.';
+      seatLine.hidden = false;
+    } else {
+      seatLine.hidden = true;
+    }
+  }
+
+  var phone = $('phoneLink');
+  if (phone) phone.href = W.contact.phoneHref;
+  setText('phoneText', W.contact.phoneDisplay);
+
+  var messenger = $('messengerLink');
+  if (messenger) {
+    if (W.contact.messengerUrl) {
+      messenger.href = W.contact.messengerUrl;
+      messenger.hidden = false;
+    } else {
+      messenger.hidden = true;
+    }
+  }
+
+  var ceremonyDir = $('ceremonyDir');
+  if (ceremonyDir) ceremonyDir.href = W.ceremony.mapsUrl;
+  var receptionDir = $('receptionDir');
+  if (receptionDir) receptionDir.href = W.reception.mapsUrl;
+  setText('dirCeremonyName', 'San Carlos Borromeo Cathedral Parish');
+  setText('dirReceptionName', '10.9 Restobar');
+  setText('footerNames', W.couple.groomShort + ' & ' + W.couple.brideShort);
+  setText('footerDate', W.wedding.dateLong);
+
+  /* ---------- countdown ---------- */
+  var target = new Date(W.wedding.iso).getTime();
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  function tick() {
+    var now = Date.now();
+    var diff = target - now;
+    if (isNaN(target)) return;
+    if (diff <= 0) {
+      var grid = $('cdGrid');
+      if (grid) grid.hidden = true;
+      var done = $('cdDone');
+      if (done) done.hidden = false;
+      clearInterval(timer);
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    setText('cdDays', String(Math.floor(s / 86400)));
+    setText('cdHours', pad(Math.floor(s % 86400 / 3600)));
+    setText('cdMins', pad(Math.floor(s % 3600 / 60)));
+    setText('cdSecs', pad(s % 60));
+  }
+  var timer = setInterval(tick, 1000);
+  tick();
+
+  /* ---------- reveal on scroll ---------- */
+  var revealTargets = document.querySelectorAll(
+    '.invite__panel, .countdown__grid, .section-title, .parents__col, .sponsor-cols, .secondary__group, .duo__col, .bearers > div, .photo-strip img, .card, .timeline li, .rsvp .wrap > *'
+  );
+  var staticPreview = /[?&]static=1/.test(location.search);
+  if (!staticPreview) Array.prototype.forEach.call(revealTargets, function (el) { el.classList.add('reveal'); });
+
+  if (!staticPreview && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    Array.prototype.forEach.call(revealTargets, function (el) { io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(revealTargets, function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------- open the invitation ---------- */
+  var cover = $('cover');
+  var main = $('main');
+  var openBtn = $('openBtn');
+  function openInvitation() {
+    if (!cover || !main) return;
+    main.hidden = false;
+    cover.classList.add('is-open');
+    var nav = document.getElementById('nav');
+    if (nav) nav.hidden = false;
+    document.body.classList.add('is-open');
+    setTimeout(function () { cover.style.display = 'none'; }, 950);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    var heading = main.querySelector('.invite__panel');
+    if (heading) heading.setAttribute('tabindex', '-1');
+  }
+  if (openBtn) openBtn.addEventListener('click', openInvitation);
+
+  /* preview helper: ?open=1 renders the invitation without the cover */
+  if (/[?&]open=1/.test(location.search) && cover && main) {
+    main.hidden = false;
+    cover.style.display = 'none';
+    var nav0 = document.getElementById('nav');
+    if (nav0) nav0.hidden = false;
+  }
+})();
