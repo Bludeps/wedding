@@ -1145,3 +1145,48 @@ body.iv-open{overflow:hidden}
   transition:color .25s ease,border-color .25s ease;
 }
 .invite__artlink a:hover,.invite__artlink a:focus-visible{color:var(--navy);border-color:var(--navy)}
+
+/* ===== Stage 4: phone panel order, sprig clearance, film pop-up ===== */
+@media (max-width:767.98px){
+  /* The invitation and the RSVP button come first, then the rest of the panel.
+     Order only: every line of copy and every link is unchanged. */
+  .invite__panel{display:flex;flex-direction:column;padding-top:1.5rem;padding-bottom:2.2rem}
+  .invite__panel > .eyebrow{order:1;margin-bottom:.45rem;padding-right:calc(min(32%,130px) + 10px)}
+  .invite__panel > .invite__names{order:2;font-size:clamp(2rem,8.6vw,2.45rem);margin:0 0 .1rem}
+  .invite__panel > .dateblock{order:3;margin-top:.85rem}
+  .invite__panel > .invite__time{order:4;margin-top:.65rem}
+  .invite__panel > .invite__timechip{order:5;margin-top:.2rem}
+  .invite__panel > .invite__rsvp{order:6;margin-top:1.05rem;min-height:46px;padding-top:.75rem;padding-bottom:.75rem;font-size:.78rem;letter-spacing:.16em}
+  .invite__panel > .invite__request{order:7;margin-top:1.3rem}
+  .invite__panel > .invite__artlink{order:8;margin-top:.5rem}
+  .invite__panel > .venue__mark{order:9}
+  .invite__panel > .venue{order:10}
+  .invite__panel > .venue__addr{order:11}
+  .invite__panel > .reception__label{order:12}
+  .invite__panel > .reception__name{order:13}
+  .invite__panel > .venue__mark--reception{order:14}
+  /* the sprig keeps its corner but the eyebrow reserves its column, so the two
+     cannot touch at any width */
+  .invite__floral{width:min(32%,130px)}
+}
+@media (min-width:768px){
+  /* the sprig starts below the fixed navigation instead of behind it */
+  .invite__floral{top:77px;width:min(28%,150px)}
+  .invite__panel > .eyebrow{padding-right:calc(min(28%,150px) + 12px)}
+}
+
+/* film pop-up */
+.film-modal{position:fixed;inset:0;z-index:90;background:rgba(11,16,32,.94);display:flex;align-items:center;justify-content:center;padding:14px}
+.film-modal[hidden]{display:none}
+.film-modal__box{width:min(1100px,100%);position:relative}
+.film-modal__video{width:100%;height:auto;display:block;background:#000;border-radius:4px;box-shadow:0 30px 70px -30px #000}
+.film-modal__bar{position:absolute;top:-48px;right:0;display:flex;gap:10px}
+.film-modal__btn{width:40px;height:40px;padding:9px;border-radius:50%;border:1px solid rgba(253,247,241,.45);background:rgba(16,22,38,.72);color:#FDF7F1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.film-modal__btn svg{width:100%;height:100%}
+.film-modal__btn:hover,.film-modal__btn:focus-visible{background:rgba(176,141,87,.9);border-color:rgba(176,141,87,.9);color:#1F2A4A}
+.film-modal__cap{color:rgba(253,247,241,.78);font:12.5px/1.5 Helvetica,Arial,sans-serif;text-align:center;margin:10px 0 0}
+.film-modal__cap a{color:#FDF7F1;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:560px){
+  .film-modal{padding:10px}
+  .film-modal__bar{position:static;justify-content:flex-end;margin-bottom:8px}
+}

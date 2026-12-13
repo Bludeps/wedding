@@ -405,20 +405,49 @@
       }
       startTeaser();
     }
-    if (filmPlay && filmFrame) {
-      filmPlay.addEventListener('click', function () {
-        var frame = document.createElement('iframe');
-        frame.className = 'film__iframe';
-        frame.src = 'https://drive.google.com/file/d/' + film.driveId + '/preview';
-        frame.title = film.heading;
-        frame.setAttribute('allow', 'autoplay; fullscreen');
-        frame.setAttribute('allowfullscreen', '');
-        frame.setAttribute('loading', 'lazy');
-        filmFrame.innerHTML = '';
-        filmFrame.appendChild(frame);
-        filmFrame.classList.add('is-playing');
-      });
+    /* the film plays in a pop-up over the page, from the copy hosted with the
+       site; the Google Drive link stays as the fallback under the poster and
+       inside the pop-up */
+    var filmModal = $('filmModal'), filmVideo = $('filmModalVideo');
+    var filmModalClose = $('filmModalClose'), filmModalFs = $('filmModalFs');
+    var filmModalLink = $('filmModalLink');
+    var filmReturnFocus = null;
+    if (filmModalLink && film.fallbackUrl) filmModalLink.href = film.fallbackUrl;
+    function openFilm() {
+      if (!filmModal || !filmVideo) return;
+      filmReturnFocus = document.activeElement;
+      if (!filmVideo.getAttribute('src')) {
+        filmVideo.setAttribute('src', filmVideo.getAttribute('data-src') || 'film-720.mp4');
+        filmVideo.load();
+      }
+      filmModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var pr = filmVideo.play();
+      if (pr && pr.catch) pr.catch(function () { /* the controls are there if the browser blocks autoplay */ });
+      if (filmModalClose) filmModalClose.focus();
     }
+    function closeFilm() {
+      if (!filmModal) return;
+      try { filmVideo.pause(); } catch (e) {}
+      filmModal.hidden = true;
+      document.body.style.overflow = '';
+      if (filmReturnFocus && filmReturnFocus.focus) filmReturnFocus.focus();
+    }
+    if (filmPlay) filmPlay.addEventListener('click', openFilm);
+    if (filmModalClose) filmModalClose.addEventListener('click', closeFilm);
+    if (filmModal) filmModal.addEventListener('click', function (e) { if (e.target === filmModal) closeFilm(); });
+    document.addEventListener('keydown', function (e) {
+      if (!filmModal || filmModal.hidden) return;
+      if (e.key === 'Escape' || e.key === 'Esc') closeFilm();
+    });
+    if (filmModalFs) filmModalFs.addEventListener('click', function () {
+      try {
+        if (document.fullscreenElement) { document.exitFullscreen(); return; }
+        if (filmVideo.requestFullscreen) filmVideo.requestFullscreen();
+        else if (filmVideo.webkitEnterFullscreen) filmVideo.webkitEnterFullscreen();
+        else if (filmVideo.webkitRequestFullscreen) filmVideo.webkitRequestFullscreen();
+      } catch (err) { /* the video's own full-screen control still works */ }
+    });
   }
 
   var storyBody = $('storyBody');

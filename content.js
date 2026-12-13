@@ -346,15 +346,15 @@ window.WEDDING = {
       title: "A Note on Gifts",
       text: "Your presence at our wedding is the greatest gift we could ever receive. However, should you wish to bless us with a gift, a monetary contribution toward our future together would be sincerely appreciated."
     },
-    /* Gift QR codes. Each is the artwork as supplied, displayed at ~190 CSS px,
+    /* Gift QR codes. Each is the artwork as supplied, displayed at ~200 CSS px,
        with a one-word label and nothing transcribed from the codes. */
     giftQrs: [
-      { label: "Wise", src: "gift-qr-wise.png", w: 380, h: 380,
+      { label: "Wise", src: "gift-qr-wise.webp", w: 380, h: 380,
         alt: "QR code for a gift through Wise",
-        saveName: "Wise-QR-Emil-and-Shannen.png" },
-      { label: "BPI", src: "gift-qr-bpi.png", w: 380, h: 380,
+        saveName: "Wise-QR-Emil-and-Shannen.webp" },
+      { label: "BPI", src: "gift-qr-bpi.webp", w: 380, h: 380,
         alt: "QR code for a gift through BPI",
-        saveName: "BPI-QR-Emil-and-Shannen.png" }
+        saveName: "BPI-QR-Emil-and-Shannen.webp" }
     ],
     timelineLabel: "Timeline",
     timeline: [
