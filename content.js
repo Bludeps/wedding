@@ -320,21 +320,21 @@ window.WEDDING = {
       formality: "",
       groups: [
         { title: "Principal Sponsors",
-          figure: "dress-principal-sponsors.webp", figureW: 88, figureH: 121,
+          figure: "dress-principal-sponsors.webp", figureW: 88, figureH: 116,
           figureAlt: "Illustration: a gentleman in a barong and black slacks, a lady in a long champagne gown",
           lines: [
             { label: "Gentlemen", text: "Barong and Black Slacks" },
             { label: "Ladies", text: "Long Gown in Champagne / Beige" }
           ] },
         { title: "Secondary Sponsors",
-          figure: "dress-secondary-sponsors.webp", figureW: 118, figureH: 126,
+          figure: "dress-secondary-sponsors.webp", figureW: 118, figureH: 111,
           figureAlt: "Illustration: a gentleman in a barong and black slacks, a lady in a long blue gray gown",
           lines: [
             { label: "Gentlemen", text: "Barong and Black Slacks" },
             { label: "Ladies", text: "Long Gown in Blue Gray / Silver Gray" }
           ] },
         { title: "Guests",
-          figure: "dress-guests.webp", figureW: 149, figureH: 124,
+          figure: "dress-guests.webp", figureW: 149, figureH: 120,
           figureAlt: "Illustration: two ladies in pale blue dresses and two gentlemen in blue shirts and black slacks",
           lines: [
             { label: "Attire", text: "Formal or Semi-Formal Attire" }

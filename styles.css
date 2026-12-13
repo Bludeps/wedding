@@ -1131,3 +1131,17 @@ body.iv-open{overflow:hidden}
   .dress__gbody{grid-template-columns:1fr}
   .dress__figure{margin:0 auto}
 }
+
+/* a phone-sized way into the printed pages, from the top of the invitation */
+.invite__artlink{
+  margin:.9rem 0 1.2rem;text-align:center;
+}
+.invite__artlink a{
+  display:inline-block;
+  font-family:var(--serif);font-size:clamp(.74rem,2.9vw,.86rem);
+  letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  color:var(--gold-text);border-bottom:1px solid rgba(176,141,87,.55);
+  padding-bottom:.18rem;min-height:24px;
+  transition:color .25s ease,border-color .25s ease;
+}
+.invite__artlink a:hover,.invite__artlink a:focus-visible{color:var(--navy);border-color:var(--navy)}
