@@ -142,15 +142,41 @@
   var dressGroups = $('dressGroups');
   if (dressGroups) {
     dressGroups.innerHTML = '';
-    W.details.dressCode.groups.forEach(function (group) {
-      var row = document.createElement('div');
-      var dt = document.createElement('dt');
-      dt.textContent = group.label;
-      var dd = document.createElement('dd');
-      dd.textContent = group.text;
-      row.appendChild(dt);
-      row.appendChild(dd);
-      dressGroups.appendChild(row);
+    (W.details.dressCode.groups || []).forEach(function (group) {
+      var box = document.createElement('div');
+      box.className = 'dress__group';
+      var title = document.createElement('p');
+      title.className = 'dress__gtitle';
+      title.textContent = group.title;
+      box.appendChild(title);
+      var body = document.createElement('div');
+      body.className = 'dress__gbody';
+      if (group.figure) {
+        var fig = document.createElement('img');
+        fig.className = 'dress__figure';
+        fig.src = group.figure;
+        fig.width = group.figureW;
+        fig.height = group.figureH;
+        fig.alt = group.figureAlt || '';
+        fig.loading = 'lazy';
+        fig.decoding = 'async';
+        body.appendChild(fig);
+      }
+      var dl = document.createElement('dl');
+      dl.className = 'dress__lines';
+      (group.lines || []).forEach(function (line) {
+        var row = document.createElement('div');
+        var dt = document.createElement('dt');
+        dt.textContent = line.label;
+        var dd = document.createElement('dd');
+        dd.textContent = line.text;
+        row.appendChild(dt);
+        row.appendChild(dd);
+        dl.appendChild(row);
+      });
+      body.appendChild(dl);
+      box.appendChild(body);
+      dressGroups.appendChild(box);
     });
   }
   setText('giftsTitle', W.details.gifts.title);
@@ -224,6 +250,7 @@
   setText('closingNote', W.closing.note);
   setText('rsvpDeadline', W.rsvp.deadline);
   setText('rsvpSubNote', W.rsvp.note);
+  setText('closingSubNote', W.closing.subNote);
 
   var navRsvp = $('navRsvp');
   if (navRsvp) navRsvp.href = W.rsvp.url;
@@ -533,4 +560,138 @@
     var nav0 = document.getElementById('nav');
     if (nav0) nav0.hidden = false;
   }
+
+  /* ---------- Our Wedding Invitation: the printed pages ---------- */
+  (function () {
+    var PAGES = [
+      { src: 'invitation-1-save-the-date-front.webp', w: 905, h: 607, name: 'Save the Date',
+        alt: 'Save the Date, front: Emil and Shannen sitting by a fire at night under the words Save the Date' },
+      { src: 'invitation-2-save-the-date-back.webp', w: 905, h: 672, name: 'Save the Date, back',
+        alt: 'Save the Date, back: the verse I have found the one whom my soul loves, beside a photograph of the couple in the pines' },
+      { src: 'invitation-3-invitation.webp', w: 1280, h: 896, name: 'The Invitation',
+        alt: 'The invitation: Emil and Shannen request the pleasure of your company, January 9, 2027 at nine in the morning, San Carlos Borromeo Cathedral Parish, reception at 10.9 Restobar' },
+      { src: 'invitation-4-parents-and-sponsors.webp', w: 1280, h: 896, name: 'Parents & Principal Sponsors',
+        alt: 'Our parents, the ten pairs of principal sponsors, and the secondary sponsors for the candles, the veil and the cord' },
+      { src: 'invitation-5-entourage.webp', w: 1280, h: 896, name: 'Bridal Entourage',
+        alt: 'The bridal entourage: best man and maid of honor, groomsmen and bridesmaids, flower girls, coin bearer, ring bearer and bible bearer' },
+      { src: 'invitation-6-details-of-the-day.webp', w: 1280, h: 896, name: 'Details of the Day',
+        alt: 'Details of the day: the attire guide, the navy blue and blush pink motif, a note on gifts and the timeline' }
+    ];
+    var viewer = $('iv'), stage = $('ivStage'), img = $('ivImg'),
+        btnPrev = $('ivPrev'), btnNext = $('ivNext'), btnClose = $('ivClose'),
+        btnFull = $('ivFull'), countEl = $('ivCount'), nameEl = $('ivName'),
+        list = $('artworkPages');
+    if (!viewer || !stage || !img || !list) return;
+
+    var index = 0, lastFocus = null, zoomed = false;
+
+    function unzoom() {
+      zoomed = false;
+      img.classList.remove('iv__img--zoom');
+      img.style.width = '';
+      stage.scrollTop = 0;
+      stage.scrollLeft = 0;
+    }
+    function toggleZoom(ev) {
+      if (!zoomed) {
+        var box = img.getBoundingClientRect();
+        var target = Math.min(img.naturalWidth || 1280, Math.round(box.width * 2));
+        if (target <= box.width + 8) return;
+        var fx = ev && ev.clientX ? (ev.clientX - box.left) / box.width : 0.5;
+        var fy = ev && ev.clientY ? (ev.clientY - box.top) / box.height : 0.5;
+        img.style.width = target + 'px';
+        img.classList.add('iv__img--zoom');
+        zoomed = true;
+        var nb = img.getBoundingClientRect();
+        stage.scrollLeft = Math.max(0, nb.width * fx - stage.clientWidth / 2);
+        stage.scrollTop = Math.max(0, nb.height * fy - stage.clientHeight / 2);
+      } else {
+        unzoom();
+      }
+    }
+
+    function warm(i) {
+      var p = PAGES[(i + PAGES.length) % PAGES.length];
+      if (p) { var pre = new Image(); pre.src = p.src; }
+    }
+    function show(i) {
+      unzoom();
+      index = (i + PAGES.length) % PAGES.length;
+      var p = PAGES[index];
+      img.src = p.src;
+      img.width = p.w;
+      img.height = p.h;
+      img.alt = p.alt;
+      countEl.textContent = (index + 1) + ' / ' + PAGES.length;
+      nameEl.textContent = p.name;
+      warm(index + 1); warm(index - 1);
+    }
+    function open(i) {
+      lastFocus = document.activeElement;
+      show(i);
+      viewer.hidden = false;
+      document.body.classList.add('iv-open');
+      if (btnClose) btnClose.focus({ preventScroll: true });
+    }
+    function close() {
+      viewer.hidden = true;
+      unzoom();
+      document.body.classList.remove('iv-open');
+      img.removeAttribute('src');
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function () {});
+      }
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+
+    list.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-page]') : null;
+      if (!btn) return;
+      open(parseInt(btn.getAttribute('data-page'), 10) || 0);
+    });
+    btnPrev.addEventListener('click', function () { show(index - 1); });
+    btnNext.addEventListener('click', function () { show(index + 1); });
+    btnClose.addEventListener('click', close);
+    img.addEventListener('click', function (e) { e.stopPropagation(); toggleZoom(e); });
+    viewer.addEventListener('click', function (e) {
+      if (e.target === viewer || e.target === stage) close();
+    });
+    btnFull.addEventListener('click', function () {
+      if (document.fullscreenElement) {
+        if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
+      } else if (viewer.requestFullscreen) {
+        viewer.requestFullscreen().catch(function () {});
+      } else if (viewer.webkitRequestFullscreen) {
+        viewer.webkitRequestFullscreen();
+      }
+    });
+    document.addEventListener('fullscreenchange', function () {
+      var on = document.fullscreenElement === viewer;
+      btnFull.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+      btnFull.title = on ? 'Exit full screen' : 'Full screen';
+    });
+    document.addEventListener('keydown', function (e) {
+      if (viewer.hidden) return;
+      if (e.key === 'Escape') { close(); }
+      else if (e.key === 'ArrowLeft') { show(index - 1); }
+      else if (e.key === 'ArrowRight') { show(index + 1); }
+    });
+
+    var sx = 0, sy = 0, tracking = false;
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      if (zoomed) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        show(index + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+  })();
+
 })();

@@ -20,7 +20,7 @@ window.WEDDING = {
     weekday: "SATURDAY",
     dateLong: "JANUARY 09, 2027",
     timeShort: "9:00 AM",
-    timeWords: "AT NINE IN THE MORNING",
+    timeWords: "AT NINE O'CLOCK IN THE MORNING",
     timezone: "Philippine Time"
   },
 
@@ -316,15 +316,31 @@ window.WEDDING = {
     motif: "NAVY BLUE & BLUSH PINK",
     swatches: ["#D7E4F5", "#A5B5CF", "#DCEDFD", "#B5C7DF", "#AFC8E7", "#F6D8D8"],
     dressCode: {
-      title: "Dress Code",
-      formality: "SEMI-FORMAL ATTIRE",
+      title: "Formal Attire",
+      formality: "",
       groups: [
-        { label: "Ninong", text: "BARONG TAGALOG AND BLACK PANTS" },
-        { label: "Ninang", text: "LONG GOWN / CHAMPAGNE DRESS" },
-        { label: "Guests: Male", text: "POLO / LONG SLEEVE, SLACKS PANTS" },
-        { label: "Guests: Female", text: "BLOUSE & LONG SKIRTS" }
+        { title: "Principal Sponsors",
+          figure: "dress-principal-sponsors.webp", figureW: 88, figureH: 121,
+          figureAlt: "Illustration: a gentleman in a barong and black slacks, a lady in a long champagne gown",
+          lines: [
+            { label: "Gentlemen", text: "Barong and Black Slacks" },
+            { label: "Ladies", text: "Long Gown in Champagne / Beige" }
+          ] },
+        { title: "Secondary Sponsors",
+          figure: "dress-secondary-sponsors.webp", figureW: 118, figureH: 126,
+          figureAlt: "Illustration: a gentleman in a barong and black slacks, a lady in a long blue gray gown",
+          lines: [
+            { label: "Gentlemen", text: "Barong and Black Slacks" },
+            { label: "Ladies", text: "Long Gown in Blue Gray / Silver Gray" }
+          ] },
+        { title: "Guests",
+          figure: "dress-guests.webp", figureW: 149, figureH: 124,
+          figureAlt: "Illustration: two ladies in pale blue dresses and two gentlemen in blue shirts and black slacks",
+          lines: [
+            { label: "Attire", text: "Formal or Semi-Formal Attire" }
+          ] }
       ],
-      note: "WE KINDLY ASK OUR GUESTS TO ADHERE WITH THE SPECIFIC DRESS CODE. PLEASE AVOID WEARING WHITE OR BLACK DRESS, DENIM JEANS, SHORTS AND SLIPPERS"
+      note: ""
     },
     gifts: {
       title: "A Note on Gifts",
@@ -355,7 +371,7 @@ window.WEDDING = {
      plus-one rule beyond what the RSVP form itself enforces. */
   faq: [
     { q: "When and where is the ceremony?",
-      a: "Saturday, January 9, 2027 at nine in the morning, at San Carlos Borromeo Cathedral Parish, San Carlos City, Negros Occidental." },
+      a: "Saturday, January 9, 2027 at nine o'clock in the morning, at San Carlos Borromeo Cathedral Parish, San Carlos City, Negros Occidental." },
     { q: "What time should guests arrive?",
       a: "Around 9:00 AM, when the ceremony begins." },
     { q: "Where is the reception?",
@@ -363,7 +379,7 @@ window.WEDDING = {
     { q: "Is the reception indoors?",
       a: "The reception is indoors, and the weather should be great." },
     { q: "What should I wear?",
-      a: "Semi-formal attire in our motif of navy blue and blush pink. We kindly ask guests to avoid white and black, denim jeans, shorts and slippers." },
+      a: "We kindly encourage our guests to wear our motif colours, navy blue and blush pink, and ask that you refrain from wearing white, as it is traditionally reserved for the bride." },
     { q: "Where can we park?",
       a: "Both San Carlos Borromeo Cathedral Parish and 10.9 Restobar have parking around the premises." },
     { q: "Is there transport to the reception?",
@@ -392,6 +408,7 @@ window.WEDDING = {
 
   closing: {
     line: "WE LOOK FORWARD TO CELEBRATING WITH YOU!",
-    note: "Kindly confirm your attendance through the RSVP form. If your name is not in the list, message us on Messenger or call us and we will add you."
+    note: "Kindly confirm your attendance by reaching out to Emil on 09764276176. You may scan the QR code as well.",
+    subNote: "If your name is not in the list, message us on Messenger or call us and we will add you."
   }
 };

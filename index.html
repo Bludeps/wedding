@@ -47,6 +47,7 @@
 
 <nav class="nav" id="nav" aria-label="Sections">
   <a href="#invitation">Invitation</a>
+  <a href="#wedding-invitation">Artwork</a>
   <a href="#sponsors">Sponsors</a>
   <a href="#entourage">Entourage</a>
   <a href="#details">Details</a>
@@ -93,6 +94,72 @@
 
         <a class="btn btn--solid invite__rsvp" id="inviteRsvp" href="#" target="_blank" rel="noopener">CONFIRM YOUR ATTENDANCE</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== OUR WEDDING INVITATION (THE PRINTED PAGES) ===================== -->
+  <section class="artwork" id="wedding-invitation">
+    <div class="wrap">
+      <p class="eyebrow">THE PRINTED INVITATION</p>
+      <h2 class="script section-title">Our Wedding Invitation</h2>
+      <p class="artwork__lede">Our invitation, page by page, exactly as it was printed. Tap any page to read it full size, then swipe or use the arrows to turn the page.</p>
+
+      <ol class="artwork__pages" id="artworkPages">
+        <li class="artwork__item">
+          <button class="artwork__page" type="button" data-page="0" aria-label="Enlarge page 1 of 6, Save the Date">
+            <picture>
+              <source type="image/webp" srcset="invitation-1-save-the-date-front.webp">
+              <img src="invitation-1-save-the-date-front.jpg" width="905" height="607" alt="Save the Date, front: Emil and Shannen sitting by a fire at night under the words Save the Date" loading="lazy" decoding="async">
+            </picture>
+            <span class="artwork__cap">Save the Date</span>
+          </button>
+        </li>
+        <li class="artwork__item">
+          <button class="artwork__page" type="button" data-page="1" aria-label="Enlarge page 2 of 6, Save the Date, back">
+            <picture>
+              <source type="image/webp" srcset="invitation-2-save-the-date-back.webp">
+              <img src="invitation-2-save-the-date-back.jpg" width="905" height="672" alt="Save the Date, back: the verse I have found the one whom my soul loves, beside a photograph of the couple in the pines" loading="lazy" decoding="async">
+            </picture>
+            <span class="artwork__cap">Save the Date, back</span>
+          </button>
+        </li>
+        <li class="artwork__item">
+          <button class="artwork__page" type="button" data-page="2" aria-label="Enlarge page 3 of 6, The Invitation">
+            <picture>
+              <source type="image/webp" srcset="invitation-3-invitation.webp">
+              <img src="invitation-3-invitation.jpg" width="1280" height="896" alt="The invitation: Emil and Shannen request the pleasure of your company, January 9, 2027 at nine in the morning, San Carlos Borromeo Cathedral Parish, reception at 10.9 Restobar" loading="lazy" decoding="async">
+            </picture>
+            <span class="artwork__cap">The Invitation</span>
+          </button>
+        </li>
+        <li class="artwork__item">
+          <button class="artwork__page" type="button" data-page="3" aria-label="Enlarge page 4 of 6, Parents &amp; Principal Sponsors">
+            <picture>
+              <source type="image/webp" srcset="invitation-4-parents-and-sponsors.webp">
+              <img src="invitation-4-parents-and-sponsors.jpg" width="1280" height="896" alt="Our parents, the ten pairs of principal sponsors, and the secondary sponsors for the candles, the veil and the cord, beside photographs of the couple" loading="lazy" decoding="async">
+            </picture>
+            <span class="artwork__cap">Parents &amp; Principal Sponsors</span>
+          </button>
+        </li>
+        <li class="artwork__item">
+          <button class="artwork__page" type="button" data-page="4" aria-label="Enlarge page 5 of 6, Bridal Entourage">
+            <picture>
+              <source type="image/webp" srcset="invitation-5-entourage.webp">
+              <img src="invitation-5-entourage.jpg" width="1280" height="896" alt="The bridal entourage: best man and maid of honor, groomsmen and bridesmaids, flower girls, coin bearer, ring bearer and bible bearer" loading="lazy" decoding="async">
+            </picture>
+            <span class="artwork__cap">Bridal Entourage</span>
+          </button>
+        </li>
+        <li class="artwork__item">
+          <button class="artwork__page" type="button" data-page="5" aria-label="Enlarge page 6 of 6, Details of the Day">
+            <picture>
+              <source type="image/webp" srcset="invitation-6-details-of-the-day.webp">
+              <img src="invitation-6-details-of-the-day.jpg" width="1280" height="896" alt="Details of the day: the attire guide for principal sponsors, secondary sponsors and guests, the navy blue and blush pink motif, a note on gifts and the timeline" loading="lazy" decoding="async">
+            </picture>
+            <span class="artwork__cap">Details of the Day</span>
+          </button>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -227,7 +294,7 @@
         <div class="card card--dress">
           <p class="script card__script" id="dressTitle">Dress Code</p>
           <p class="dress__formality" id="dressFormality">SEMI-FORMAL ATTIRE</p>
-          <dl class="dress__groups" id="dressGroups"></dl>
+          <div class="dress__groups" id="dressGroups"></div>
           <p class="dress__note" id="dressNote"></p>
         </div>
 
@@ -252,6 +319,7 @@
       <a class="btn btn--solid" id="rsvpBtn" href="#" target="_blank" rel="noopener">CONFIRM YOUR ATTENDANCE</a>
       <p class="rsvp__deadline">Kindly reply on or before <span id="rsvpDeadline">SUNDAY, DECEMBER 27</span></p>
       <p class="rsvp__sub" id="rsvpSubNote"></p>
+      <p class="rsvp__sub" id="closingSubNote"></p>
 
       <figure class="rsvp-qr">
         <img src="rsvp-qr.png" width="640" height="640" loading="lazy" decoding="async" alt="QR code that opens the RSVP form">
@@ -299,6 +367,24 @@
     <img class="lb__img" id="lbImg" alt="">
     <button class="lb__btn lb__next" id="lbNext" type="button" aria-label="Next photograph">&#8250;</button>
     <p class="lb__cap" id="lbCap"></p>
+  </div>
+
+  <!-- ===================== INVITATION PAGE VIEWER ===================== -->
+  <div class="iv" id="iv" role="dialog" aria-modal="true" aria-label="Wedding invitation pages" hidden>
+    <div class="iv__bar">
+      <span class="iv__count" id="ivCount">1 / 6</span>
+      <span class="iv__name" id="ivName">Save the Date</span>
+      <button class="iv__btn" id="ivFull" type="button" aria-label="Full screen" title="Full screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="iv__btn" id="ivClose" type="button" aria-label="Close" title="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <button class="iv__nav iv__nav--prev" id="ivPrev" type="button" aria-label="Previous page">&#8249;</button>
+    <div class="iv__stage" id="ivStage"><img class="iv__img" id="ivImg" alt=""></div>
+    <button class="iv__nav iv__nav--next" id="ivNext" type="button" aria-label="Next page">&#8250;</button>
+    <p class="iv__hint">Swipe or use the arrows · Tap the page to zoom</p>
   </div>
 
 </main>
