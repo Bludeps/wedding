@@ -1181,6 +1181,13 @@ body.iv-open{overflow:hidden}
   .invite__floral{top:77px;width:min(28%,150px);right:4px}
   .invite__panel > .eyebrow{padding-right:0;margin-right:-.16em}
 }
+/* 768-1199 px: the centred blessing line spans nearly the whole panel, so a
+   sprig hanging at eyebrow height lands on its last word. Tuck it into the band
+   between the fixed navigation and the eyebrow instead, scaled to fit, and
+   leave the 1200+ layout untouched. */
+@media (min-width:768px) and (max-width:1199px){
+  .invite__floral{top:68px;width:min(20%,113px)}
+}
 
 /* film pop-up */
 .film-modal{position:fixed;inset:0;z-index:90;background:rgba(11,16,32,.94);display:flex;align-items:center;justify-content:center;padding:14px}
