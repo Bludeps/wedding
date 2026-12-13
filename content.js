@@ -168,6 +168,6 @@ window.WEDDING = {
 
   closing: {
     line: "WE LOOK FORWARD TO CELEBRATING WITH YOU!",
-    note: "Kindly confirm your attendance by contacting the couple via Messenger or reaching out to Emil."
+    note: "Kindly confirm your attendance through the RSVP form. If your name is not in the list, message us on Messenger or call us and we will add you."
   }
 };
