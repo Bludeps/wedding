@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://bludeps.github.io/wedding/og.jpg">
 <meta property="og:url" content="https://bludeps.github.io/wedding/">
 <meta property="og:site_name" content="Emil &amp; Shannen">
-<meta property="og:image:alt" content="Emil &amp; Shannen — our wedding invitation, January 9, 2027">
+<meta property="og:image:alt" content="Emil &amp; Shannen, our wedding invitation, January 9, 2027">
 <link rel="canonical" href="https://bludeps.github.io/wedding/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F2A4A'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' fill='%23FDF7F1' text-anchor='middle'%3EE%26S%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts.css">
@@ -28,16 +28,24 @@
 
 <!-- ===================== COVER / OPEN INVITATION ===================== -->
 <div class="cover" id="cover">
-  <img class="cover__garland" src="floral-garland-top.webp" alt="" aria-hidden="true">
-  <img class="cover__rose" src="floral-rose-br.webp" alt="" aria-hidden="true">
-  <div class="cover__inner">
-    <p class="eyebrow">WITH THE BLESSINGS OF OUR FAMILY</p>
-    <h1 class="script cover__names"><span id="coverGroom">Emil</span><span class="amp">&amp;</span><span id="coverBride">Shannen</span></h1>
-    <p class="cover__date" id="coverDate">JANUARY 09, 2027</p>
-    <p class="cover__place">San Carlos City, Negros Occidental</p>
-    <div class="cover__actions">
-      <button class="btn btn--solid" id="openBtn" type="button">OPEN INVITATION</button>
+  <figure class="cover__photo">
+    <picture>
+      <source type="image/webp" srcset="cover-640.webp 640w, cover-1365.webp 1365w" sizes="(min-width:900px) 46vw, 100vw">
+      <img src="cover.jpg" width="1365" height="2048" alt="Emil and Shannen sitting on the grass beside a tall pine tree, holding a book and a bunch of baby's breath" fetchpriority="high" decoding="async">
+    </picture>
+  </figure>
+  <div class="cover__panel">
+    <div class="cover__inner">
+      <img class="cover__garland" src="floral-garland-top.webp" alt="" aria-hidden="true">
+      <p class="eyebrow">WITH THE BLESSINGS OF OUR FAMILY</p>
+      <h1 class="script cover__names"><span id="coverGroom">Emil</span><span class="amp">&amp;</span><span id="coverBride">Shannen</span></h1>
+      <p class="cover__date" id="coverDate">JANUARY 09, 2027</p>
+      <p class="cover__place">San Carlos City, Negros Occidental</p>
+      <div class="cover__actions">
+        <button class="btn btn--solid" id="openBtn" type="button">OPEN INVITATION</button>
+      </div>
     </div>
+    <img class="cover__rose" src="floral-rose-br.webp" alt="" aria-hidden="true">
   </div>
 </div>
 

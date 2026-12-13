@@ -158,31 +158,50 @@ section[id]{scroll-margin-top:3.6rem}
 
 /* ============================================================
    COVER
+   Photograph first, then the invitation card. On phones the
+   picture fills the top of the screen and the names, date and
+   button sit on a cream card that laps over its lower edge; on
+   wide screens the picture and the card sit side by side.
    ============================================================ */
 .cover{
   position:fixed;inset:0;z-index:50;
-  display:grid;place-items:center;
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto;
   overflow:hidden;
-  background:
-    radial-gradient(120% 70% at 50% 0%, #FFF9F4 0%, rgba(255,249,244,0) 55%),
-    radial-gradient(90% 70% at 50% 100%, rgba(246,216,216,.85), transparent 70%),
-    var(--cream);
+  background:var(--cream);
   transition:opacity .9s ease, transform .9s ease;
 }
 .cover.is-open{opacity:0;transform:scale(1.04);pointer-events:none}
-.cover__garland{position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:min(100%,860px);pointer-events:none}
-.cover__rose{position:absolute;bottom:-16px;right:-20px;width:min(42vw,250px);pointer-events:none}
-.cover__inner{
-  position:relative;z-index:2;
-  text-align:center;
-  padding:clamp(1.6rem,6vw,3rem);
-  max-width:640px;
+.cover__photo{
+  position:relative;margin:0;min-height:0;overflow:hidden;
+  background:var(--cream-deep);
 }
+.cover__photo > picture{display:block;height:100%}
+.cover__photo > picture > img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.cover__photo::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:32%;
+  background:linear-gradient(to top, rgba(253,247,241,.88), rgba(253,247,241,0));
+  pointer-events:none;
+}
+.cover__rose{position:absolute;bottom:-10px;right:-12px;width:min(18vw,180px);pointer-events:none;display:none}
+.cover__panel{
+  position:relative;z-index:2;
+  margin-top:-1.3rem;
+  padding:clamp(1.3rem,4.5vw,1.9rem) clamp(1.4rem,6vw,3rem) clamp(1.5rem,5vw,2.2rem);
+  text-align:center;
+  border-radius:22px 22px 0 0;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(246,216,216,.55), transparent 62%),
+    var(--cream);
+  box-shadow:0 -18px 36px -26px rgba(31,42,74,.55);
+}
+.cover__garland{display:block;width:min(74%,340px);margin:0 auto .7rem}
+.cover__inner{position:relative;z-index:1;max-width:520px;margin-inline:auto}
 .cover__names{
-  font-size:clamp(3.1rem,14vw,6rem);
+  font-size:clamp(2.9rem,12.5vw,5.2rem);
   display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
   gap:.04em;
-  margin:.2rem 0 .6rem;
+  margin:.2rem 0 .5rem;
 }
 .cover__names span{display:inline-block}
 .cover__date{
@@ -197,7 +216,7 @@ section[id]{scroll-margin-top:3.6rem}
   font-style:italic;
   color:var(--muted);
   font-size:clamp(.82rem,3vw,.95rem);
-  margin:0 0 2.2rem;
+  margin:0 0 1.5rem;
 }
 .cover__inner .btn{margin-top:.4rem}
 
@@ -824,8 +843,32 @@ section[id]{scroll-margin-top:3.6rem}
   .timeline li{flex-direction:column;text-align:center;gap:.7rem}
   .timeline li + li{position:relative}
   .directions{grid-template-columns:1fr 1fr}
-  .cover__garland{width:900px}
-  .cover__rose{width:270px;right:-30px;bottom:-20px}
+  .cover__garland{width:min(74%,400px)}
+}
+
+/* cover at wide widths: photograph on the left, invitation card on the right */
+@media (min-width:900px), (min-width:600px) and (max-height:560px){
+  .cover{grid-template-rows:1fr;grid-template-columns:46% 54%}
+  .cover__photo{grid-column:1;grid-row:1}
+  .cover__photo > picture > img{object-position:center 54%}
+  .cover__panel{
+    grid-column:2;grid-row:1;
+    display:flex;flex-direction:column;justify-content:center;
+    margin-top:0;border-radius:0;box-shadow:none;
+    padding:clamp(2.6rem,5vw,4rem) clamp(2rem,4.5vw,3.6rem);
+  }
+  .cover__garland{width:min(72%,420px)}
+  .cover__inner{max-width:560px}
+  .cover__rose{display:block;bottom:-10px;right:-12px;width:min(12vw,150px)}
+  .cover__names{font-size:clamp(3.6rem,5.6vw,5.2rem)}
+}
+
+/* short landscape phones: picture and card side by side, no garland, tighter type */
+@media (min-width:600px) and (max-height:560px){
+  .cover__panel{padding-block:1.3rem}
+  .cover__garland{display:none}
+  .cover__names{font-size:clamp(2.4rem,4.6vw,3.2rem)}
+  .cover__place{margin-bottom:1rem}
 }
 
 @media (min-width:1024px){

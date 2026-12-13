@@ -65,11 +65,11 @@ window.WEDDING = {
              alt: "Emil and Shannen looking at each other in the pines, her bouquet of white flowers in the foreground" },
     body: [
         "Some love stories begin with a grand introduction. Ours began with two strangers who didn't even know they had already met.",
-        "Back in 2013, at Colegio de Sto. Tomas-Recoletos, our paths first crossed at the school gate. We were both familiar with the struggle of being late for the flag ceremony — perhaps that was our first thing in common. We never spoke, never exchanged names, and never imagined that the stranger standing nearby would someday become someone so important.",
+        "Back in 2013, at Colegio de Sto. Tomas-Recoletos, our paths first crossed at the school gate. We were both familiar with the struggle of being late for the flag ceremony. Perhaps that was our first thing in common. We never spoke, never exchanged names, and never imagined that the stranger standing nearby would someday become someone so important.",
         "Fast forward to October 1, 2023. Life brought us together once again, this time with a little more purpose. We finally met, shared our first date at Paseo in Centermall, and what started as a simple day together became the beginning of something wonderful.",
         "From that day on, things only got better. One date turned into countless memories, conversations turned into a deeper connection, and two once-strangers slowly became each other's home.",
         "Looking back, perhaps we were never really strangers after all. We were just two people whose story hadn't started yet.",
-        "And now, after all the unexpected turns, we're ready to write our favorite chapter yet — forever."
+        "And now, after all the unexpected turns, we're ready to write our favorite chapter yet, forever."
   ]
   },
 
@@ -297,7 +297,7 @@ window.WEDDING = {
   details: {
     heading: "DETAILS",
     headingSub: "of the day",
-    intro: "We kindly encourage our guests to wear these colors for our special day — note: Please refrain from wearing white as it's traditionally reserved for the bride.",
+    intro: "We kindly encourage our guests to wear these colors for our special day. Note: Please refrain from wearing white as it's traditionally reserved for the bride.",
     motifLabel: "MOTIF",
     motif: "NAVY BLUE & BLUSH PINK",
     swatches: ["#D7E4F5", "#A5B5CF", "#DCEDFD", "#B5C7DF", "#AFC8E7", "#F6D8D8"],
@@ -307,8 +307,8 @@ window.WEDDING = {
       groups: [
         { label: "Ninong", text: "BARONG TAGALOG AND BLACK PANTS" },
         { label: "Ninang", text: "LONG GOWN / CHAMPAGNE DRESS" },
-        { label: "Guests — Male", text: "POLO / LONG SLEEVE, SLACKS PANTS" },
-        { label: "Guests — Female", text: "BLOUSE & LONG SKIRTS" }
+        { label: "Guests: Male", text: "POLO / LONG SLEEVE, SLACKS PANTS" },
+        { label: "Guests: Female", text: "BLOUSE & LONG SKIRTS" }
       ],
       note: "WE KINDLY ASK OUR GUESTS TO ADHERE WITH THE SPECIFIC DRESS CODE. PLEASE AVOID WEARING WHITE OR BLACK DRESS, DENIM JEANS, SHORTS AND SLIPPERS"
     },
