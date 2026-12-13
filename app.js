@@ -335,9 +335,100 @@
     else if (faqWide.addListener) faqWide.addListener(syncFaqOpen);
   }
 
+  /* ---------- Our Story ---------- */
+  var storyBody = $('storyBody');
+  if (storyBody && W.story) {
+    setText('storyKicker', W.story.kicker);
+    setText('storyHeading', W.story.heading);
+    var storyPhoto = $('storyPhoto');
+    if (storyPhoto && W.story.photo) {
+      storyPhoto.src = W.story.photo.small;
+      storyPhoto.alt = W.story.photo.alt;
+    }
+    storyBody.innerHTML = '';
+    (W.story.body || []).forEach(function (para) {
+      var p = document.createElement('p');
+      p.textContent = para;
+      storyBody.appendChild(p);
+    });
+  }
+
+  /* ---------- The album, with a lightbox ---------- */
+  var galleryGrid = $('galleryGrid');
+  var lightbox = $('lightbox');
+  var lbImg = $('lbImg');
+  var lbCap = $('lbCap');
+  var lbClose = $('lbClose');
+  var lbPrev = $('lbPrev');
+  var lbNext = $('lbNext');
+  var photos = (W.gallery && W.gallery.photos) || [];
+  var lbIndex = 0;
+  function lbShow(i) {
+    if (!photos.length || !lightbox) return;
+    lbIndex = (i + photos.length) % photos.length;
+    var p = photos[lbIndex];
+    lbImg.src = 'album/' + p.id + '-1600.webp';
+    lbImg.alt = p.alt;
+    lbCap.textContent = (lbIndex + 1) + ' / ' + photos.length;
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (lbClose) lbClose.focus();
+  }
+  function lbHide() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    lbImg.src = '';
+    document.body.style.overflow = '';
+  }
+  if (galleryGrid && photos.length) {
+    setText('galleryKicker', W.gallery.kicker);
+    setText('galleryHeading', W.gallery.heading);
+    setText('galleryLede', W.gallery.lede);
+    var quoteAt = W.gallery.quoteAfter || 0;
+    photos.forEach(function (p, i) {
+      if (i === quoteAt && W.gallery.quote) {
+        var q = document.createElement('figure');
+        q.className = 'gallery__quote';
+        var qLine = document.createElement('p');
+        qLine.textContent = W.gallery.quote.line;
+        var qLabel = document.createElement('span');
+        qLabel.textContent = W.gallery.quote.label;
+        q.appendChild(qLine);
+        q.appendChild(qLabel);
+        galleryGrid.appendChild(q);
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gallery__item';
+      btn.setAttribute('aria-label', 'Open photograph ' + (i + 1) + ' of ' + photos.length);
+      var img = document.createElement('img');
+      img.src = 'album/' + p.id + '-800.webp';
+      img.width = p.w;
+      img.height = p.h;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.alt = p.alt;
+      btn.appendChild(img);
+      btn.addEventListener('click', function () { lbShow(i); });
+      galleryGrid.appendChild(btn);
+    });
+    if (lbClose) lbClose.addEventListener('click', lbHide);
+    if (lbPrev) lbPrev.addEventListener('click', function () { lbShow(lbIndex - 1); });
+    if (lbNext) lbNext.addEventListener('click', function () { lbShow(lbIndex + 1); });
+    if (lightbox) {
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) lbHide(); });
+      document.addEventListener('keydown', function (e) {
+        if (lightbox.hidden) return;
+        if (e.key === 'Escape') lbHide();
+        else if (e.key === 'ArrowLeft') lbShow(lbIndex - 1);
+        else if (e.key === 'ArrowRight') lbShow(lbIndex + 1);
+      });
+    }
+  }
+
   /* ---------- reveal on scroll ---------- */
   var revealTargets = document.querySelectorAll(
-    '.invite__panel, .countdown__grid, .section-title, .parents__col, .pairs__row, .secondary__group, .faq__item, .duo__col, .bearers > div, .photo-strip img, .card, .timeline li, .rsvp .wrap > *'
+    '.invite__panel, .story__text, .story__photo, .gallery__head, .countdown__grid, .section-title, .parents__col, .pairs__row, .secondary__group, .faq__item, .duo__col, .bearers > div, .photo-strip img, .card, .timeline li, .rsvp .wrap > *'
   );
   var staticPreview = /[?&]static=1/.test(location.search);
   if (!staticPreview) Array.prototype.forEach.call(revealTargets, function (el) { el.classList.add('reveal'); });
