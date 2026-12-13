@@ -1150,16 +1150,16 @@ body.iv-open{overflow:hidden}
 @media (max-width:767.98px){
   /* The invitation and the RSVP button come first, then the rest of the panel.
      Order only: every line of copy and every link is unchanged. */
-  .invite__panel{display:flex;flex-direction:column;padding-top:1.9rem;padding-bottom:2.2rem}
+  .invite__panel{display:flex;flex-direction:column;padding-top:3.25rem;padding-bottom:2.2rem}
   /* the sprig sits above this line, never beside it, so the line keeps the full
      width and centres on the same axis as the names and the date. The negative
      right margin absorbs the trailing letter-space, as the site does elsewhere. */
   .invite__panel > .eyebrow{order:1;margin-bottom:.45rem;padding-right:0;margin-right:-.16em}
-  .invite__panel > .invite__names{order:2;font-size:clamp(2rem,8.6vw,2.45rem);margin:0 0 .1rem}
-  .invite__panel > .dateblock{order:3;margin-top:.85rem}
-  .invite__panel > .invite__time{order:4;margin-top:.65rem}
-  .invite__panel > .invite__timechip{order:5;margin-top:.2rem}
-  .invite__panel > .invite__rsvp{order:6;margin-top:1.05rem;min-height:46px;padding-top:.75rem;padding-bottom:.75rem;font-size:.78rem;letter-spacing:.16em}
+  .invite__panel > .invite__names{order:2;font-size:clamp(2rem,8.6vw,2.45rem);margin:0}
+  .invite__panel > .dateblock{order:3;margin-top:.7rem}
+  .invite__panel > .invite__time{order:4;margin-top:.55rem}
+  .invite__panel > .invite__timechip{order:5;margin-top:.1rem}
+  .invite__panel > .invite__rsvp{order:6;margin-top:.9rem;min-height:46px;padding-top:.75rem;padding-bottom:.75rem;font-size:.78rem;letter-spacing:.16em}
   .invite__panel > .invite__request{order:7;margin-top:1.3rem}
   .invite__panel > .invite__artlink{order:8;margin-top:.5rem}
   /* ceremony block, then the reception block, each: mark, name, city.
@@ -1173,12 +1173,12 @@ body.iv-open{overflow:hidden}
   .invite__panel > .reception__name{order:14}
   .invite__panel > #receptionAddr{order:15}
   /* the sprig hangs in the panel's top corner, above the eyebrow's band */
-  .invite__floral{width:min(28%,112px);top:-26px}
+  .invite__floral{width:min(26%,104px);top:2px;right:4px}
 }
 @media (min-width:768px){
   /* the sprig starts below the fixed navigation instead of behind it, and the
      eyebrow is centred on the panel axis rather than reserving a column */
-  .invite__floral{top:77px;width:min(28%,150px)}
+  .invite__floral{top:77px;width:min(28%,150px);right:4px}
   .invite__panel > .eyebrow{padding-right:0;margin-right:-.16em}
 }
 
