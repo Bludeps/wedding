@@ -311,18 +311,28 @@
   if (faqList && W.faq) {
     faqList.innerHTML = '';
     W.faq.forEach(function (item) {
-      var wrapEl = document.createElement('div');
-      wrapEl.className = 'faq__item';
-      var q = document.createElement('p');
+      var d = document.createElement('details');
+      d.className = 'faq__item';
+      var q = document.createElement('summary');
       q.className = 'faq__q';
       q.textContent = item.q;
       var a = document.createElement('p');
       a.className = 'faq__a';
       a.textContent = item.a;
-      wrapEl.appendChild(q);
-      wrapEl.appendChild(a);
-      faqList.appendChild(wrapEl);
+      d.appendChild(q);
+      d.appendChild(a);
+      faqList.appendChild(d);
     });
+    /* Wide screens read as an open two-column list; a phone collapses the same
+       items into an accordion so eighteen questions stay a short scroll. */
+    var faqWide = window.matchMedia('(min-width: 768px)');
+    function syncFaqOpen() {
+      if (!faqWide.matches) return;
+      Array.prototype.forEach.call(faqList.querySelectorAll('details.faq__item'), function (d) { d.open = true; });
+    }
+    syncFaqOpen();
+    if (faqWide.addEventListener) faqWide.addEventListener('change', syncFaqOpen);
+    else if (faqWide.addListener) faqWide.addListener(syncFaqOpen);
   }
 
   /* ---------- reveal on scroll ---------- */
