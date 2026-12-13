@@ -222,6 +222,9 @@ section[id]{scroll-margin-top:3.6rem}
   position:absolute;left:50%;bottom:clamp(1rem,3.4vw,1.8rem);transform:translateX(-50%);
   z-index:2;margin:0;padding:.4rem .8rem;
   font-family:var(--display);font-size:.6rem;letter-spacing:.36em;text-transform:uppercase;
+  /* the trailing letter-space would pull the word off the page axis by
+     .18em; the indent puts the ink back on centre */
+  text-indent:.36em;
   color:rgba(253,247,241,.88);background:none;border:0;cursor:pointer;
   text-shadow:0 1px 10px rgba(22,32,58,.6);
 }

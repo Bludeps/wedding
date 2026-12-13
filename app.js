@@ -228,10 +228,6 @@
   var navRsvp = $('navRsvp');
   if (navRsvp) navRsvp.href = W.rsvp.url;
 
-  /* the cover's second action points at the same RSVP form */
-  var coverRsvp = $('coverRsvp');
-  if (coverRsvp) coverRsvp.href = W.rsvp.url;
-
   var rsvpBtn = $('rsvpBtn');
   if (rsvpBtn) {
     rsvpBtn.href = W.rsvp.url;
