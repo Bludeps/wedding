@@ -90,8 +90,8 @@ window.WEDDING = {
   },
   gallery: {
     kicker: "THE ALBUM",
-    heading: "Golden hour, lantern light",
-    lede: "Photographs from one long weekend in the pines, golden hour, lantern light, the little green caravan, and a fire we did not want to leave.",
+    heading: "Once Upon Our Forever",
+    lede: "Somewhere between a dream and a memory, there was us.",
     quote: { line: "And the light in the trees was doing that thing it does.", label: "GOLDEN HOUR" },
     quoteAfter: 10,
     photos: [
