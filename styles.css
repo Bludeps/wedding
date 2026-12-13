@@ -158,67 +158,90 @@ section[id]{scroll-margin-top:3.6rem}
 
 /* ============================================================
    COVER
-   Photograph first, then the invitation card. On phones the
-   picture fills the top of the screen and the names, date and
-   button sit on a cream card that laps over its lower edge; on
-   wide screens the picture and the card sit side by side.
+   Full-bleed photograph with the invitation copy over it: the
+   names in script, the date and place under them, OPEN
+   INVITATION and RSVP NOW, and a scroll cue at the foot. A
+   navy-tinted scrim keeps the script readable over the bright
+   forest light without greying the picture out.
    ============================================================ */
 .cover{
   position:fixed;inset:0;z-index:50;
-  display:grid;
-  grid-template-rows:minmax(0,1fr) auto;
+  display:grid;align-items:end;justify-items:center;
   overflow:hidden;
-  background:var(--cream);
+  background:var(--navy-deep);
+  color:var(--cream);
+  text-align:center;
   transition:opacity .9s ease, transform .9s ease;
 }
 .cover.is-open{opacity:0;transform:scale(1.04);pointer-events:none}
-.cover__photo{
-  position:relative;margin:0;min-height:0;overflow:hidden;
-  background:var(--cream-deep);
-}
-.cover__photo > picture{display:block;height:100%}
-.cover__photo > picture > img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
-.cover__photo::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:32%;
-  background:linear-gradient(to top, rgba(253,247,241,.88), rgba(253,247,241,0));
-  pointer-events:none;
-}
-.cover__rose{position:absolute;bottom:-10px;right:-12px;width:min(18vw,180px);pointer-events:none;display:none}
-.cover__panel{
-  position:relative;z-index:2;
-  margin-top:-1.3rem;
-  padding:clamp(1.3rem,4.5vw,1.9rem) clamp(1.4rem,6vw,3rem) clamp(1.5rem,5vw,2.2rem);
-  text-align:center;
-  border-radius:22px 22px 0 0;
+.cover__bg{position:absolute;inset:0;margin:0}
+.cover__bg > img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.cover__scrim{
+  position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(246,216,216,.55), transparent 62%),
-    var(--cream);
-  box-shadow:0 -18px 36px -26px rgba(31,42,74,.55);
+    radial-gradient(90% 55% at 50% 78%, rgba(22,32,58,.55), rgba(22,32,58,0) 78%),
+    linear-gradient(to bottom, rgba(22,32,58,.34), rgba(22,32,58,.06) 38%, rgba(22,32,58,.78));
 }
-.cover__garland{display:block;width:min(74%,340px);margin:0 auto .7rem}
-.cover__inner{position:relative;z-index:1;max-width:520px;margin-inline:auto}
+.cover__inner{
+  position:relative;z-index:2;
+  width:min(100%,660px);margin:0 auto;
+  padding:clamp(2rem,6vw,3rem) clamp(1.3rem,6vw,2.5rem) clamp(5rem,13vw,6.5rem);
+}
+.cover__eyebrow{color:var(--cream);opacity:.94;text-shadow:0 1px 12px rgba(22,32,58,.6)}
 .cover__names{
-  font-size:clamp(2.9rem,12.5vw,5.2rem);
+  font-size:clamp(2.9rem,9.4vw,5.4rem);
   display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
-  gap:.04em;
-  margin:.2rem 0 .5rem;
+  gap:0 .12em;margin:.4rem 0 .9rem;
+  color:#fff;
+  text-shadow:0 2px 20px rgba(22,32,58,.65), 0 1px 3px rgba(22,32,58,.5);
 }
 .cover__names span{display:inline-block}
+.cover__names .amp{font-size:.5em;color:var(--gold-soft);padding:0 .04em}
 .cover__date{
   font-family:var(--serif);
   letter-spacing:.34em;
-  font-size:clamp(.72rem,2.9vw,.86rem);
-  color:var(--navy);
-  margin:.2rem -.34em .2rem 0;
+  font-size:clamp(.7rem,2.8vw,.86rem);
+  color:#fff;
+  margin:.2rem -.34em .4rem 0;
+  text-shadow:0 1px 10px rgba(22,32,58,.65);
 }
 .cover__place{
-  font-family:var(--serif);
-  font-style:italic;
-  color:var(--muted);
-  font-size:clamp(.82rem,3vw,.95rem);
-  margin:0 0 1.5rem;
+  font-family:var(--serif);font-style:italic;
+  color:rgba(253,247,241,.94);
+  font-size:clamp(.86rem,3.1vw,1rem);
+  margin:0 0 1.9rem;
+  text-shadow:0 1px 10px rgba(22,32,58,.65);
 }
-.cover__inner .btn{margin-top:.4rem}
+.cover__actions{display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.cover__actions .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;min-width:min(280px,76vw)}
+.btn--gold{background:var(--gold);border:1px solid var(--gold);color:var(--navy-deep);box-shadow:0 16px 34px -20px rgba(22,32,58,.85)}
+.btn--gold:hover,.btn--gold:focus-visible{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--navy-deep)}
+.btn--onphoto{background:transparent;border:1px solid rgba(253,247,241,.8);color:var(--cream)}
+.btn--onphoto:hover,.btn--onphoto:focus-visible{background:rgba(253,247,241,.16);border-color:var(--cream);color:#fff}
+.cover__scroll{
+  position:absolute;left:50%;bottom:clamp(1rem,3.4vw,1.8rem);transform:translateX(-50%);
+  z-index:2;margin:0;padding:.4rem .8rem;
+  font-family:var(--display);font-size:.6rem;letter-spacing:.36em;text-transform:uppercase;
+  color:rgba(253,247,241,.88);background:none;border:0;cursor:pointer;
+  text-shadow:0 1px 10px rgba(22,32,58,.6);
+}
+.cover__scroll::after{
+  content:"";display:block;width:1px;height:24px;margin:.55rem auto 0;
+  background:linear-gradient(to bottom, rgba(253,247,241,.8), rgba(253,247,241,0));
+}
+
+/* the two cover actions sit side by side once there is room */
+@media (min-width:560px){
+  .cover__actions{flex-direction:row;justify-content:center;gap:.9rem}
+  .cover__actions .btn{min-width:0}
+}
+/* short landscape phones: keep the whole block on screen */
+@media (max-height:560px){
+  .cover__inner{padding-block:1.4rem 3.2rem}
+  .cover__names{font-size:clamp(2.1rem,4.6vw,2.9rem);margin:.25rem 0 .5rem}
+  .cover__place{margin-bottom:1rem}
+  .cover__scroll{display:none}
+}
 
 /* ============================================================
    INVITATION
@@ -234,8 +257,8 @@ section[id]{scroll-margin-top:3.6rem}
 }
 .invite{background:var(--cream)}
 .invite__grid{display:grid;grid-template-columns:1fr}
-.invite__photo{margin:0;position:relative}
-.invite__photo img{width:100%;height:auto;display:block}
+.invite__photo{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--cream-deep)}
+.invite__photo img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
 .invite__panel{
   position:relative;
   background:
@@ -816,7 +839,10 @@ section[id]{scroll-margin-top:3.6rem}
    ============================================================ */
 @media (min-width:768px){
   .invite__grid{grid-template-columns:44% 56%}
-  .invite__photo img{height:auto;min-height:0}
+  /* the photograph is landscape; let it fill the tall column and crop
+     rather than squashing it, keeping both faces in frame */
+  .invite__photo{aspect-ratio:auto;min-height:100%}
+  .invite__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%}
   .invite__panel{display:flex;flex-direction:column;justify-content:center;text-align:center}
   .parents{grid-template-columns:1fr 1fr;gap:3rem}
   .sponsor-cols{grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,2.4rem)}
@@ -843,32 +869,6 @@ section[id]{scroll-margin-top:3.6rem}
   .timeline li{flex-direction:column;text-align:center;gap:.7rem}
   .timeline li + li{position:relative}
   .directions{grid-template-columns:1fr 1fr}
-  .cover__garland{width:min(74%,400px)}
-}
-
-/* cover at wide widths: photograph on the left, invitation card on the right */
-@media (min-width:900px), (min-width:600px) and (max-height:560px){
-  .cover{grid-template-rows:1fr;grid-template-columns:46% 54%}
-  .cover__photo{grid-column:1;grid-row:1}
-  .cover__photo > picture > img{object-position:center 54%}
-  .cover__panel{
-    grid-column:2;grid-row:1;
-    display:flex;flex-direction:column;justify-content:center;
-    margin-top:0;border-radius:0;box-shadow:none;
-    padding:clamp(2.6rem,5vw,4rem) clamp(2rem,4.5vw,3.6rem);
-  }
-  .cover__garland{width:min(72%,420px)}
-  .cover__inner{max-width:560px}
-  .cover__rose{display:block;bottom:-10px;right:-12px;width:min(12vw,150px)}
-  .cover__names{font-size:clamp(3.6rem,5.6vw,5.2rem)}
-}
-
-/* short landscape phones: picture and card side by side, no garland, tighter type */
-@media (min-width:600px) and (max-height:560px){
-  .cover__panel{padding-block:1.3rem}
-  .cover__garland{display:none}
-  .cover__names{font-size:clamp(2.4rem,4.6vw,3.2rem)}
-  .cover__place{margin-bottom:1rem}
 }
 
 @media (min-width:1024px){
@@ -878,11 +878,6 @@ section[id]{scroll-margin-top:3.6rem}
   .details__grid{grid-template-columns:1fr 1fr}
 }
 
-/* cover: stacked names, primary and secondary actions */
-.cover__names{display:flex;flex-direction:column;align-items:center;line-height:1.02;gap:0}
-.cover__names .amp{font-size:.52em;padding:.06em 0;line-height:1}
-.cover__actions{display:flex;flex-direction:column;align-items:center;gap:.7rem;margin-top:1.4rem}
-.cover__actions .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;min-width:min(300px,78vw)}
 .btn--ghost{background:transparent;border:1px solid rgba(31,42,74,.45);color:#7A5C33}
 .btn--ghost:hover,.btn--ghost:focus-visible{background:#7A5C33;border-color:#7A5C33;color:var(--cream)}
 

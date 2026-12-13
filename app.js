@@ -228,6 +228,10 @@
   var navRsvp = $('navRsvp');
   if (navRsvp) navRsvp.href = W.rsvp.url;
 
+  /* the cover's second action points at the same RSVP form */
+  var coverRsvp = $('coverRsvp');
+  if (coverRsvp) coverRsvp.href = W.rsvp.url;
+
   var rsvpBtn = $('rsvpBtn');
   if (rsvpBtn) {
     rsvpBtn.href = W.rsvp.url;
@@ -467,6 +471,11 @@
     }
   }
   if (openBtn) openBtn.addEventListener('click', openInvitation);
+
+  /* the scroll cue at the foot of the cover does the same as OPEN INVITATION,
+     so it is not a dead hint */
+  var scrollCue = $('scrollCue');
+  if (scrollCue) scrollCue.addEventListener('click', openInvitation);
 
   /* preview helper: ?open=1 renders the invitation without the cover */
   if (/[?&]open=1/.test(location.search) && cover && main) {
