@@ -233,7 +233,7 @@ window.WEDDING = {
   parents: {
     groomLabel: "Parents of the Groom",
     brideLabel: "Parents of the Bride",
-    groom: ["BENITO S. CARBAJOSA, JR.", "ELIZABETH E. CARBAJOSA"],
+    groom: ["BENITO S. CARBAJOSA, JR.", "Dr. Elizabeth Q. Enanoria-Carbajosa"],
     bride: ["ARN A. CUI", "CATHERINE A. CUI"]
   },
 
@@ -244,7 +244,7 @@ window.WEDDING = {
       "MR. VOLTAIRE L. MANUEL",
       "MR. ALLAN M. BABA",
       "MR. ACE JOSEPH A. DINEROS",
-      "MR. ARTHUR Q. ENANORIA",
+      "Dr. Arthur Q. Enanoria",
       "MR. ROMEO Q. ENANORIA",
       "MR. RALITO S. CARBAJOSA",
       "MR. ANTONIO PASTETIO",
@@ -256,7 +256,7 @@ window.WEDDING = {
       "MRS. ANITA G. MANUEL",
       "MRS. JULIET P. BABA",
       "MRS. GINA V. DINEROS",
-      "MRS. MARIA ANTONIA S. ENANORIA",
+      "Dr. Maria Antonia S. Enanoria",
       "MRS. JULIE SINODIVILA",
       "MRS. ANALIE P. CARBAJOSA",
       "MRS. CHEEREL C. PASTETIO",
