@@ -59,7 +59,7 @@ window.WEDDING = {
   /* ---------- Our Story: Emil's own words, verbatim ---------- */
   story: {
     kicker: "A LOVE STORY YEARS IN THE MAKING",
-    heading: "From Familiar Strangers to Forever",
+    heading: "Red Strings of Fate",
     photo: { src: "album/MCH05370-1600.webp", small: "album/MCH05370-800.webp",
              w: 1600, h: 1066,
              alt: "Emil and Shannen looking at each other in the pines, her bouquet of white flowers in the foreground" },
