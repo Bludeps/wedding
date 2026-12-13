@@ -314,7 +314,7 @@ window.WEDDING = {
     intro: "We kindly encourage our guests to wear these colors for our special day. Note: Please refrain from wearing white as it's traditionally reserved for the bride.",
     motifLabel: "MOTIF",
     motif: "NAVY BLUE & BLUSH PINK",
-    swatches: ["#D7E4F5", "#A5B5CF", "#DCEDFD", "#B5C7DF", "#AFC8E7", "#F6D8D8"],
+    swatches: ["#D8E5F6", "#A4B4CE", "#DCEDFD", "#AEC6E6", "#B4D0F5"],
     dressCode: {
       title: "Formal Attire",
       formality: "",
