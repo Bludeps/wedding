@@ -408,8 +408,9 @@ section[id]{scroll-margin-top:3.6rem}
   background:var(--navy);border-color:var(--navy);color:var(--cream);
 }
 
-/* FAQ */
+/* FAQ (now the last content, inside the RSVP band above the footer) */
 .faqsec .section-title{margin-bottom:0}
+.rsvp .faqsec .wrap{padding-top:clamp(1.2rem,4vw,2rem);padding-bottom:clamp(1.2rem,4vw,2rem)}
 .faq{display:grid;gap:1.3rem;max-width:640px;margin:clamp(1.6rem,5vw,2.4rem) auto 0;text-align:left}
 .faq__item{padding-bottom:1.15rem;border-bottom:1px solid rgba(176,141,87,.3)}
 .faq__item:last-child{padding-bottom:0;border-bottom:0}
