@@ -74,6 +74,20 @@ window.WEDDING = {
   },
 
   /* ---------- The album ---------- */
+  film: {
+    heading: 'Our Love, Our Story',
+    lede: 'A little glimpse into our journey together.',
+    poster: {
+      src: 'film-poster-1600.jpg',
+      srcset: 'film-poster-800.jpg 800w, film-poster-1600.jpg 1600w',
+      w: 1920, h: 1080,
+      alt: 'Emil and Shannen walking arm in arm through the pines'
+    },
+    playLabel: 'Play the film',
+    runtime: '3:09',
+    driveId: '1fdMMjSBk99WibiSXqWOzITBU-ad6Ri3y',
+    fallbackUrl: 'https://drive.google.com/file/d/1fdMMjSBk99WibiSXqWOzITBU-ad6Ri3y/view'
+  },
   gallery: {
     kicker: "THE ALBUM",
     heading: "Golden hour, lantern light",

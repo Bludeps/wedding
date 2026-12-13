@@ -336,6 +336,39 @@
   }
 
   /* ---------- Our Story ---------- */
+  /* ---- prenup film: poster until the guest chooses to play ---- */
+  var film = W.film;
+  if (film) {
+    setText('filmHeading', film.heading);
+    setText('filmLede', film.lede);
+    var filmPlay = $('filmPlay'), filmPoster = $('filmPoster'), filmFrame = $('filmFrame');
+    var filmHint = $('filmHint'), filmLink = $('filmLink');
+    if (filmPoster && film.poster) {
+      filmPoster.src = film.poster.src;
+      if (film.poster.srcset) filmPoster.srcset = film.poster.srcset;
+      if (film.poster.w) filmPoster.width = film.poster.w;
+      if (film.poster.h) filmPoster.height = film.poster.h;
+      filmPoster.alt = film.poster.alt || '';
+    }
+    if (filmHint) filmHint.textContent = film.playLabel + ' \u00b7 ' + film.runtime;
+    if (filmPlay) filmPlay.setAttribute('aria-label', film.playLabel + ' (' + film.runtime + ')');
+    if (filmLink && film.fallbackUrl) filmLink.href = film.fallbackUrl;
+    if (filmPlay && filmFrame) {
+      filmPlay.addEventListener('click', function () {
+        var frame = document.createElement('iframe');
+        frame.className = 'film__iframe';
+        frame.src = 'https://drive.google.com/file/d/' + film.driveId + '/preview';
+        frame.title = film.heading;
+        frame.setAttribute('allow', 'autoplay; fullscreen');
+        frame.setAttribute('allowfullscreen', '');
+        frame.setAttribute('loading', 'lazy');
+        filmFrame.innerHTML = '';
+        filmFrame.appendChild(frame);
+        filmFrame.classList.add('is-playing');
+      });
+    }
+  }
+
   var storyBody = $('storyBody');
   if (storyBody && W.story) {
     setText('storyKicker', W.story.kicker);

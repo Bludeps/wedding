@@ -179,8 +179,8 @@ section[id]{scroll-margin-top:3.6rem}
 .cover__scrim{
   position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(90% 55% at 50% 78%, rgba(22,32,58,.55), rgba(22,32,58,0) 78%),
-    linear-gradient(to bottom, rgba(22,32,58,.34), rgba(22,32,58,.06) 38%, rgba(22,32,58,.78));
+    radial-gradient(95% 58% at 50% 80%, rgba(22,32,58,.62), rgba(22,32,58,0) 80%),
+    linear-gradient(to bottom, rgba(22,32,58,.30), rgba(22,32,58,.04) 34%, rgba(22,32,58,.86));
 }
 .cover__inner{
   position:relative;z-index:2;
@@ -189,14 +189,14 @@ section[id]{scroll-margin-top:3.6rem}
 }
 .cover__eyebrow{color:var(--cream);opacity:.94;text-shadow:0 1px 12px rgba(22,32,58,.6)}
 .cover__names{
-  font-size:clamp(2.9rem,9.4vw,5.4rem);
-  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
-  gap:0 .12em;margin:.4rem 0 .9rem;
+  font-size:clamp(2.7rem,8.4vw,4.8rem);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;margin:.4rem 0 .9rem;
   color:#fff;
   text-shadow:0 2px 20px rgba(22,32,58,.65), 0 1px 3px rgba(22,32,58,.5);
 }
-.cover__names span{display:inline-block}
-.cover__names .amp{font-size:.5em;color:var(--gold-soft);padding:0 .04em}
+.cover__names span{display:block;line-height:1.02}
+.cover__names .amp{font-size:.46em;line-height:1;color:var(--gold-soft);padding:.08em 0}
 .cover__date{
   font-family:var(--serif);
   letter-spacing:.34em;
@@ -780,6 +780,69 @@ section[id]{scroll-margin-top:3.6rem}
 .gallery__quote span{
   font-family:var(--serif);font-size:.6rem;letter-spacing:.32em;
   text-transform:uppercase;color:var(--gold);
+}
+
+/* ---------- prenup film ---------- */
+.film{background:var(--cream)}
+.film__head{
+  text-align:center;max-width:720px;margin:0 auto;
+  padding:clamp(2.6rem,8vw,4.2rem) clamp(1.3rem,5vw,2rem) 0;
+}
+.film__head .section-title{margin-bottom:0}
+.film__lede{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(.9rem,3.4vw,1.02rem);line-height:1.8;
+  color:var(--muted);margin:1rem auto 0;max-width:34rem;
+}
+.film__frame{
+  position:relative;max-width:960px;
+  margin:clamp(1.6rem,5vw,2.4rem) auto 0;
+  aspect-ratio:16/9;background:var(--navy-deep);
+  border-radius:2px;overflow:hidden;
+  box-shadow:0 24px 48px -34px rgba(22,32,58,.55);
+}
+.film__poster{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  padding:0;border:0;background:none;cursor:pointer;
+}
+.film__poster img{width:100%;height:100%;object-fit:cover;display:block}
+.film__veil{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom, rgba(22,32,58,.16), rgba(22,32,58,.44));
+}
+.film__poster:hover .film__veil,
+.film__poster:focus-visible .film__veil{
+  background:linear-gradient(to bottom, rgba(22,32,58,.08), rgba(22,32,58,.34));
+}
+.film__play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:clamp(64px,13vw,86px);height:clamp(64px,13vw,86px);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--navy);background:var(--gold-soft);
+  border:1px solid rgba(253,247,241,.55);
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.6);
+  transition:transform .3s ease, background-color .3s ease;
+}
+.film__poster:hover .film__play,
+.film__poster:focus-visible .film__play{
+  transform:translate(-50%,-50%) scale(1.06);background:var(--gold);
+}
+.film__play svg{width:34%;height:34%;margin-left:8%}
+.film__hint{
+  position:absolute;left:0;right:0;bottom:clamp(.8rem,3vw,1.3rem);
+  font-family:var(--display);font-size:.62rem;letter-spacing:.32em;
+  text-transform:uppercase;color:rgba(253,247,241,.92);
+  text-indent:.32em;text-shadow:0 1px 10px rgba(22,32,58,.7);
+}
+.film__iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film__fallback{
+  max-width:960px;margin:0 auto;
+  padding:.9rem clamp(1.3rem,5vw,2rem) clamp(2.6rem,8vw,4rem);
+  text-align:center;font-family:var(--serif);font-size:.82rem;
+}
+.film__fallback a{
+  color:var(--gold-text);text-decoration:none;
+  border-bottom:1px solid rgba(138,106,60,.35);padding-bottom:1px;
 }
 
 /* ---------- lightbox ---------- */
