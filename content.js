@@ -154,7 +154,7 @@ window.WEDDING = {
     },
     gifts: {
       title: "A Note on Gifts",
-      text: "Your presence at our wedding is the greatest gift we could ever receive. However, should you wish to bless us with a gift, a monetary contribution toward our future together would be greatly appreciated."
+      text: "Your presence at our wedding is the greatest gift we could ever receive. However, should you wish to bless us with a gift, a monetary contribution toward our future together would be sincerely appreciated."
     },
     timelineLabel: "Timeline",
     timeline: [
