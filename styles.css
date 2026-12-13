@@ -796,6 +796,13 @@ section[id]{scroll-margin-top:3.6rem}
 }
 
 /* ---------- prenup film ---------- */
+.film__teaser{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  pointer-events:none;background:var(--navy-deep);
+}
+.film__poster img{transition:opacity .7s ease}
+.film__frame.has-teaser .film__poster img{opacity:0}
+
 .film{background:var(--cream)}
 .film__head{
   text-align:center;max-width:720px;margin:0 auto;

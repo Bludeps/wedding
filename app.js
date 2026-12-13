@@ -353,6 +353,31 @@
     if (filmHint) filmHint.textContent = film.playLabel + ' \u00b7 ' + film.runtime;
     if (filmPlay) filmPlay.setAttribute('aria-label', film.playLabel + ' (' + film.runtime + ')');
     if (filmLink && film.fallbackUrl) filmLink.href = film.fallbackUrl;
+    /* the silent loop behind the play button: never a tap target, never sound */
+    var filmTeaser = $('filmTeaser');
+    if (filmTeaser && filmFrame) {
+      var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      var holdPoster = function () {
+        filmFrame.classList.remove('has-teaser');
+        try { filmTeaser.pause(); } catch (e) {}
+        filmTeaser.style.display = 'none';
+      };
+      var startTeaser = function () {
+        if (reduceMQ && reduceMQ.matches) { holdPoster(); return; }
+        filmTeaser.style.display = '';
+        filmTeaser.muted = true;
+        filmTeaser.setAttribute('muted', '');
+        var pr = filmTeaser.play();
+        if (pr && pr.catch) pr.catch(function () { holdPoster(); });
+      };
+      filmTeaser.addEventListener('playing', function () { filmFrame.classList.add('has-teaser'); });
+      filmTeaser.addEventListener('error', holdPoster);
+      filmTeaser.addEventListener('stalled', function () { /* keep the last frame, no action */ });
+      if (reduceMQ && reduceMQ.addEventListener) {
+        reduceMQ.addEventListener('change', function (e) { if (e.matches) holdPoster(); else startTeaser(); });
+      }
+      startTeaser();
+    }
     if (filmPlay && filmFrame) {
       filmPlay.addEventListener('click', function () {
         var frame = document.createElement('iframe');
