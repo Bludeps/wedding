@@ -1111,7 +1111,7 @@ body.iv-open{overflow:hidden}
 }
 .dress__gbody{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(.8rem,3vw,1.2rem);align-items:center}
 .dress__figure{
-  display:block;width:auto;height:auto;max-width:100%;
+  display:block;max-width:100%;
   background:var(--blush);border-radius:6px;
 }
 .dress__lines{margin:0;display:grid;gap:.5rem}
