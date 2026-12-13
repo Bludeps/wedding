@@ -45,8 +45,28 @@
   setText('brideParentsLabel', W.parents.brideLabel);
   fill('groomParents', W.parents.groom);
   fill('brideParents', W.parents.bride);
-  fill('principalLeft', W.principalSponsors.left);
-  fill('principalRight', W.principalSponsors.right);
+  /* Principal sponsors render as pairs, row for row, exactly as the printed
+     invitation sets them: each gentleman beside his partner. Two columns on
+     wide screens; on phones each pair stacks so the pairing never breaks. */
+  var pairsEl = $('principalPairs');
+  if (pairsEl) {
+    pairsEl.innerHTML = '';
+    var pL = W.principalSponsors.left || [];
+    var pR = W.principalSponsors.right || [];
+    for (var pi = 0; pi < Math.max(pL.length, pR.length); pi++) {
+      var row = document.createElement('div');
+      row.className = 'pairs__row';
+      var left = document.createElement('span');
+      left.className = 'pairs__l';
+      left.textContent = pL[pi] || '';
+      var right = document.createElement('span');
+      right.className = 'pairs__r';
+      right.textContent = pR[pi] || '';
+      row.appendChild(left);
+      row.appendChild(right);
+      pairsEl.appendChild(row);
+    }
+  }
 
   var secondary = $('secondary');
   if (secondary) {
@@ -135,6 +155,38 @@
   }
   setText('giftsTitle', W.details.gifts.title);
   setText('giftsText', W.details.gifts.text);
+
+  var giftQrs = $('giftQrs');
+  if (giftQrs && W.details.giftQrs) {
+    giftQrs.innerHTML = '';
+    W.details.giftQrs.forEach(function (g) {
+      var fig = document.createElement('figure');
+      fig.className = 'gift-qr';
+      var img = document.createElement('img');
+      img.src = g.src;
+      img.alt = g.alt;
+      img.width = g.w;
+      img.height = g.h;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      var cap = document.createElement('figcaption');
+      var label = document.createElement('span');
+      label.className = 'gift-qr__label';
+      label.textContent = g.label;
+      cap.appendChild(label);
+      if (g.saveName) {
+        var save = document.createElement('a');
+        save.className = 'gift-qr__save';
+        save.href = g.src;
+        save.setAttribute('download', g.saveName);
+        save.textContent = 'Save image';
+        cap.appendChild(save);
+      }
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      giftQrs.appendChild(fig);
+    });
+  }
   setText('timelineLabel', W.details.timelineLabel);
 
   var ICONS = {
@@ -173,13 +225,18 @@
   setText('rsvpDeadline', W.rsvp.deadline);
   setText('rsvpSubNote', W.rsvp.note);
 
-  var coverRsvp = $('coverRsvp');
-  if (coverRsvp) coverRsvp.href = W.rsvp.url;
+  var navRsvp = $('navRsvp');
+  if (navRsvp) navRsvp.href = W.rsvp.url;
 
   var rsvpBtn = $('rsvpBtn');
   if (rsvpBtn) {
     rsvpBtn.href = W.rsvp.url;
     rsvpBtn.textContent = W.rsvp.label;
+  }
+  var inviteRsvp = $('inviteRsvp');
+  if (inviteRsvp) {
+    inviteRsvp.href = W.rsvp.url;
+    inviteRsvp.textContent = W.rsvp.label;
   }
 
   var seatLine = $('seatLine');
@@ -249,9 +306,28 @@
   var timer = setInterval(tick, 1000);
   tick();
 
+  /* ---------- FAQ ---------- */
+  var faqList = $('faqList');
+  if (faqList && W.faq) {
+    faqList.innerHTML = '';
+    W.faq.forEach(function (item) {
+      var wrapEl = document.createElement('div');
+      wrapEl.className = 'faq__item';
+      var q = document.createElement('p');
+      q.className = 'faq__q';
+      q.textContent = item.q;
+      var a = document.createElement('p');
+      a.className = 'faq__a';
+      a.textContent = item.a;
+      wrapEl.appendChild(q);
+      wrapEl.appendChild(a);
+      faqList.appendChild(wrapEl);
+    });
+  }
+
   /* ---------- reveal on scroll ---------- */
   var revealTargets = document.querySelectorAll(
-    '.invite__panel, .countdown__grid, .section-title, .parents__col, .sponsor-cols, .secondary__group, .duo__col, .bearers > div, .photo-strip img, .card, .timeline li, .rsvp .wrap > *'
+    '.invite__panel, .countdown__grid, .section-title, .parents__col, .pairs__row, .secondary__group, .faq__item, .duo__col, .bearers > div, .photo-strip img, .card, .timeline li, .rsvp .wrap > *'
   );
   var staticPreview = /[?&]static=1/.test(location.search);
   if (!staticPreview) Array.prototype.forEach.call(revealTargets, function (el) { el.classList.add('reveal'); });

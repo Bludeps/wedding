@@ -47,7 +47,10 @@ a{color:inherit}
   letter-spacing:.34em;
   text-transform:uppercase;
   color:var(--muted);
-  margin:0 0 1.1rem;
+  text-align:center;
+  /* wide tracking adds a trailing space after the last letter, which pushes
+     centred ink half a space to the left; pull that back so it looks centred */
+  margin:0 -.34em .45rem 0;
 }
 .script{
   font-family:var(--script);
@@ -99,7 +102,7 @@ a{color:inherit}
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:40;
   display:flex;justify-content:center;gap:clamp(.5rem,3vw,1.6rem);
-  padding:.62rem .5rem;
+  padding:.62rem 6.4rem .62rem .5rem;
   background:rgba(253,247,241,.93);
   backdrop-filter:blur(8px);
   border-bottom:1px solid rgba(176,141,87,.28);
@@ -126,7 +129,10 @@ section[id]{scroll-margin-top:3.6rem}
   letter-spacing:.3em;
   text-transform:uppercase;
   text-decoration:none;
-  padding:1.05rem 2.1rem;
+  /* .3em tracking leaves a trailing space, so a centred label sits half a
+     space left inside its box; shift the text right by that half without
+     moving the box itself. */
+  padding:1.05rem calc(2.1rem - .15em) 1.05rem calc(2.1rem + .15em);
   border-radius:2px;
   transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .35s ease;
   cursor:pointer;
@@ -184,7 +190,7 @@ section[id]{scroll-margin-top:3.6rem}
   letter-spacing:.34em;
   font-size:clamp(.72rem,2.9vw,.86rem);
   color:var(--navy);
-  margin:.2rem 0 .2rem;
+  margin:.2rem -.34em .2rem 0;
 }
 .cover__place{
   font-family:var(--serif);
@@ -198,6 +204,15 @@ section[id]{scroll-margin-top:3.6rem}
 /* ============================================================
    INVITATION
    ============================================================ */
+
+/* Third RSVP entry point: directly under the reception block, before the
+   countdown bar. Same label and destination as the bottom button. */
+.invite__rsvp{
+  display:inline-flex;align-items:center;justify-content:center;
+  align-self:center;
+  min-height:44px;min-width:min(300px,80vw);white-space:nowrap;
+  margin-top:clamp(1.7rem,6vw,2.4rem);
+}
 .invite{background:var(--cream)}
 .invite__grid{display:grid;grid-template-columns:1fr}
 .invite__photo{margin:0;position:relative}
@@ -213,12 +228,6 @@ section[id]{scroll-margin-top:3.6rem}
 }
 .invite__floral{position:absolute;top:-4px;right:-6px;width:min(46%,190px);pointer-events:none}
 .invite__panel > *:not(.invite__floral){position:relative;z-index:1}
-.mrms{
-  font-family:var(--serif);
-  font-size:clamp(.7rem,2.6vw,.8rem);
-  letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
-  margin:0 0 .1rem;
-}
 .invite__names{
   font-size:clamp(2.8rem,12vw,4.4rem);
   display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
@@ -253,7 +262,7 @@ section[id]{scroll-margin-top:3.6rem}
   font-family:var(--serif);
   font-size:clamp(.7rem,2.7vw,.8rem);
   letter-spacing:.24em;color:var(--navy);
-  margin:0 0 .3rem;
+  margin:0 -.24em .3rem 0;
 }
 .invite__timechip{
   font-family:var(--serif);
@@ -279,7 +288,7 @@ section[id]{scroll-margin-top:3.6rem}
   font-family:var(--serif);
   font-size:clamp(.62rem,2.4vw,.72rem);
   letter-spacing:.24em;color:var(--muted);
-  margin:0 0 .3rem;
+  margin:0 -.24em .3rem 0;
 }
 .reception__name{
   font-size:clamp(1.7rem,7vw,2.4rem);
@@ -300,7 +309,7 @@ section[id]{scroll-margin-top:3.6rem}
   font-size:clamp(.6rem,2.4vw,.72rem);
   letter-spacing:.3em;text-transform:uppercase;
   color:rgba(253,247,241,.78);
-  margin:0 0 1.6rem;
+  margin:0 -.3em 1.6rem 0;
 }
 .countdown__grid{
   display:grid;grid-template-columns:repeat(4,1fr);
@@ -320,6 +329,7 @@ section[id]{scroll-margin-top:3.6rem}
   font-size:clamp(.52rem,2.1vw,.66rem);
   letter-spacing:.26em;text-transform:uppercase;
   color:var(--gold-soft);
+  margin-right:-.26em;
 }
 .countdown__done{
   font-family:var(--serif);font-style:italic;
@@ -344,6 +354,72 @@ section[id]{scroll-margin-top:3.6rem}
   margin-bottom:1rem;
 }
 .parents__col .names li{white-space:normal}
+/* Principal sponsors: one row per couple, exactly as the printed invitation
+   sets them. Two columns from 768px; each pair stacks below that so the
+   pairing never separates. */
+.pairs{
+  max-width:760px;margin:0 auto;
+  font-size:clamp(.74rem,2.9vw,.9rem);
+  letter-spacing:.13em;line-height:2.05;
+  text-transform:uppercase;color:var(--navy);
+}
+.pairs__row{display:grid;grid-template-columns:1fr;gap:0;text-align:center}
+.pairs__row + .pairs__row{margin-top:.7rem}
+.pairs__l,.pairs__r{display:block}
+@media (min-width:768px){
+  .pairs__row{grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,2.4rem)}
+  .pairs__row + .pairs__row{margin-top:0}
+  .pairs__l{text-align:right}
+  .pairs__r{text-align:left}
+}
+
+/* Gift QR codes: artwork as supplied, one word underneath, nothing else. */
+.gift-qrs{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:clamp(.9rem,3vw,1.4rem);margin-top:1.5rem;justify-items:center;
+}
+.gift-qr{margin:0;display:flex;flex-direction:column;align-items:center;gap:.55rem}
+.gift-qr img{
+  width:200px;max-width:100%;height:auto;display:block;
+  background:#fff;border:1px solid rgba(31,42,74,.10);border-radius:8px;
+  box-shadow:0 6px 18px -12px rgba(31,42,74,.5);
+}
+.gift-qr figcaption{
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+}
+.gift-qr__label{
+  font-family:var(--serif);font-size:clamp(.72rem,2.6vw,.82rem);
+  letter-spacing:.18em;text-transform:uppercase;color:var(--navy);
+  margin-right:-.18em;
+}
+/* Plain download link, not a script button: the file itself is the target,
+   so a long-press or right-click still works if a browser ignores download. */
+.gift-qr__save{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:152px;padding:.5rem 1rem;
+  font-family:var(--serif);font-size:clamp(.66rem,2.6vw,.74rem);
+  letter-spacing:.18em;text-transform:uppercase;text-decoration:none;
+  color:var(--gold-text);background:transparent;
+  border:1px solid rgba(31,42,74,.22);border-radius:3px;
+  margin-right:-.18em;
+  transition:background-color .3s ease,color .3s ease,border-color .3s ease;
+}
+.gift-qr__save:hover,.gift-qr__save:focus-visible{
+  background:var(--navy);border-color:var(--navy);color:var(--cream);
+}
+
+/* FAQ */
+.faqsec .section-title{margin-bottom:0}
+.faq{display:grid;gap:1.3rem;max-width:640px;margin:clamp(1.6rem,5vw,2.4rem) auto 0;text-align:left}
+.faq__item{padding-bottom:1.15rem;border-bottom:1px solid rgba(176,141,87,.3)}
+.faq__item:last-child{padding-bottom:0;border-bottom:0}
+.faq__q{
+  margin:0 0 .45rem;font-family:var(--serif);
+  font-size:clamp(.82rem,3.1vw,.96rem);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--navy);
+}
+.faq__a{margin:0;font-size:clamp(.82rem,3vw,.95rem);line-height:1.8;color:var(--muted)}
+
 .sponsor-cols{
   display:grid;grid-template-columns:1fr;
   gap:0;
@@ -509,7 +585,7 @@ section[id]{scroll-margin-top:3.6rem}
   font-family:var(--serif);
   font-size:clamp(.72rem,2.8vw,.86rem);
   letter-spacing:.24em;color:var(--navy);
-  margin:0 0 .8rem;text-wrap:balance;
+  margin:0 -.24em .8rem 0;text-wrap:balance;
 }
 .rsvp__note{
   font-family:var(--serif);font-style:italic;
@@ -528,7 +604,7 @@ section[id]{scroll-margin-top:3.6rem}
   font-family:var(--serif);
   font-size:clamp(.66rem,2.6vw,.78rem);
   letter-spacing:.2em;text-transform:uppercase;
-  color:var(--navy);margin:1.8rem 0 .4rem;
+  color:var(--navy);margin:1.8rem -.2em .4rem 0;
 }
 #rsvpDeadline{white-space:nowrap;}
 .rsvp__sub{
@@ -575,7 +651,7 @@ section[id]{scroll-margin-top:3.6rem}
 .footer__date{
   font-family:var(--serif);
   font-size:clamp(.62rem,2.5vw,.72rem);
-  letter-spacing:.3em;color:var(--muted);margin:.5rem 0 0;
+  letter-spacing:.3em;color:var(--muted);margin:.5rem -.3em 0 0;
 }
 
 /* ---------- motion ---------- */
@@ -604,6 +680,17 @@ section[id]{scroll-margin-top:3.6rem}
   .photo-strip{grid-template-columns:1fr 1fr;gap:1rem}
   .details__grid{grid-template-columns:1fr 1fr}
   .card--dress{grid-column:span 1}
+  .card--gifts{
+    grid-column:1 / -1;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:clamp(1.5rem,3vw,2.8rem);align-items:center;
+  }
+  .card--gifts .card__script{grid-column:1;grid-row:1}
+  .card--gifts .gifts__text{grid-column:1;grid-row:2;margin-bottom:0}
+  .card--gifts .gift-qrs{
+    grid-column:2;grid-row:1 / span 2;margin-top:0;
+    grid-template-columns:repeat(2,200px);gap:1.2rem;align-items:end;
+  }
   .timeline{grid-template-columns:repeat(5,1fr);gap:.6rem;margin-top:2rem}
   .timeline li{flex-direction:column;text-align:center;gap:.7rem}
   .timeline li + li{position:relative}
@@ -613,7 +700,10 @@ section[id]{scroll-margin-top:3.6rem}
 }
 
 @media (min-width:1024px){
-  .details__grid{grid-template-columns:1fr 1fr 1fr}
+  /* Two cards on top, the gifts card full width underneath, so the two gift
+     QR codes sit side by side next to the note instead of stacking into a
+     tall third column. */
+  .details__grid{grid-template-columns:1fr 1fr}
 }
 
 /* cover: stacked names, primary and secondary actions */
@@ -628,3 +718,21 @@ section[id]{scroll-margin-top:3.6rem}
 .rsvp-qr{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin:1.6rem auto .4rem;max-width:190px}
 .rsvp-qr img{width:100%;height:auto;display:block;background:#fff;padding:12px;border:1px solid rgba(31,42,74,.18);border-radius:4px}
 .rsvp-qr figcaption{font-family:var(--serif);font-size:.8rem;letter-spacing:.04em;color:var(--muted);text-align:center;margin:0}
+
+/* ---------- nav RSVP button ---------- */
+.nav a.nav__rsvp{
+  position:absolute;right:.55rem;top:50%;transform:translateY(-50%);
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:.35rem .8rem;
+  background:var(--navy);color:var(--cream);text-decoration:none;
+  border:1px solid var(--navy);border-radius:3px;
+  font-family:var(--serif);font-size:clamp(.56rem,2.2vw,.66rem);
+  letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+}
+.nav a.nav__rsvp:hover,.nav a.nav__rsvp:focus-visible{background:var(--gold-text);border-color:var(--gold-text);color:var(--cream)}
+@media (max-width:560px){
+  .nav a[href="#rsvp"]{display:none}
+}
+@media (max-width:430px){
+  .nav{justify-content:flex-start;gap:.55rem}
+}
