@@ -8,6 +8,7 @@
   --navy:#1F2A4A;
   --navy-deep:#16203A;
   --gold:#B08D57;
+  --gold-text:#8A6A3C;
   --gold-soft:#D9BE8A;
   --blush:#F6D8D8;
   --blush-soft:#FBEDE9;
@@ -105,6 +106,7 @@ a{color:inherit}
 }
 .nav[hidden]{display:none}
 .nav a{
+  min-height:44px;display:inline-flex;align-items:center;padding:.55rem .3rem;
   font-family:var(--serif);
   font-size:clamp(.52rem,2.1vw,.62rem);
   letter-spacing:.16em;text-transform:uppercase;
@@ -114,7 +116,7 @@ a{color:inherit}
   white-space:nowrap;
 }
 .nav a:hover,.nav a:focus-visible{color:var(--gold);border-color:var(--gold)}
-section[id]{scroll-margin-top:2.6rem}
+section[id]{scroll-margin-top:3.6rem}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -256,7 +258,7 @@ section[id]{scroll-margin-top:2.6rem}
 .invite__timechip{
   font-family:var(--serif);
   font-size:clamp(.68rem,2.5vw,.76rem);
-  letter-spacing:.18em;color:var(--gold);
+  letter-spacing:.18em;color:var(--gold-text);
   margin:0 0 1.9rem;
 }
 .venue{
@@ -563,7 +565,7 @@ section[id]{scroll-margin-top:2.6rem}
 .dir:hover,.dir:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow);border-color:rgba(176,141,87,.5)}
 .dir__label{font-size:.6rem;letter-spacing:.26em;color:var(--muted);font-family:var(--serif)}
 .dir__name{font-size:clamp(.95rem,3.6vw,1.1rem);color:var(--navy)}
-.dir__cta{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-family:var(--serif);margin-top:.2rem}
+.dir__cta{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-text);font-family:var(--serif);margin-top:.2rem}
 .footer{
   margin-top:clamp(1.6rem,5vw,2.4rem);
   padding:2.4rem 1rem 3rem;
@@ -621,3 +623,8 @@ section[id]{scroll-margin-top:2.6rem}
 .cover__actions .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;min-width:min(300px,78vw)}
 .btn--ghost{background:transparent;border:1px solid rgba(31,42,74,.45);color:#7A5C33}
 .btn--ghost:hover,.btn--ghost:focus-visible{background:#7A5C33;border-color:#7A5C33;color:var(--cream)}
+
+/* ---------- RSVP QR ---------- */
+.rsvp-qr{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin:1.6rem auto .4rem;max-width:190px}
+.rsvp-qr img{width:100%;height:auto;display:block;background:#fff;padding:12px;border:1px solid rgba(31,42,74,.18);border-radius:4px}
+.rsvp-qr figcaption{font-family:var(--serif);font-size:.8rem;letter-spacing:.04em;color:var(--muted);text-align:center;margin:0}

@@ -217,24 +217,34 @@
 
   /* ---------- countdown ---------- */
   var target = new Date(W.wedding.iso).getTime();
+  var dayEnd = target + (15 * 60 * 60 * 1000);
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  function stopCountdown(state) {
+    var grid = $('cdGrid');
+    if (grid) grid.hidden = true;
+    var done = $('cdDone');
+    if (done) {
+      done.hidden = false;
+      done.textContent = state === 'day'
+        ? 'Today is the day. We are so glad you are here.'
+        : 'We are married. Thank you for celebrating with us on January 9, 2027.';
+    }
+    var label = document.querySelector('.countdown__label');
+    if (label) label.textContent = state === 'day' ? 'TODAY' : 'MARRIED';
+  }
   function tick() {
-    var now = Date.now();
-    var diff = target - now;
     if (isNaN(target)) return;
+    var diff = target - Date.now();
     if (diff <= 0) {
-      var grid = $('cdGrid');
-      if (grid) grid.hidden = true;
-      var done = $('cdDone');
-      if (done) done.hidden = false;
+      stopCountdown(Date.now() < dayEnd ? 'day' : 'after');
       clearInterval(timer);
       return;
     }
-    var s = Math.floor(diff / 1000);
-    setText('cdDays', String(Math.floor(s / 86400)));
-    setText('cdHours', pad(Math.floor(s % 86400 / 3600)));
-    setText('cdMins', pad(Math.floor(s % 3600 / 60)));
-    setText('cdSecs', pad(s % 60));
+    var secs = Math.floor(diff / 1000);
+    setText('cdDays', String(Math.floor(secs / 86400)));
+    setText('cdHours', pad(Math.floor(secs % 86400 / 3600)));
+    setText('cdMins', pad(Math.floor(secs % 3600 / 60)));
+    setText('cdSecs', pad(secs % 60));
   }
   var timer = setInterval(tick, 1000);
   tick();
@@ -274,7 +284,10 @@
     setTimeout(function () { cover.style.display = 'none'; }, 950);
     window.scrollTo({ top: 0, behavior: 'auto' });
     var heading = main.querySelector('.invite__panel');
-    if (heading) heading.setAttribute('tabindex', '-1');
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      setTimeout(function () { heading.focus({ preventScroll: true }); }, 1000);
+    }
   }
   if (openBtn) openBtn.addEventListener('click', openInvitation);
 
