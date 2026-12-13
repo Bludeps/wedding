@@ -379,7 +379,7 @@ window.WEDDING = {
     { q: "Is the reception indoors?",
       a: "The reception is indoors, and the weather should be great." },
     { q: "What should I wear?",
-      a: "We kindly encourage our guests to wear our motif colours, navy blue and blush pink, and ask that you refrain from wearing white, as it is traditionally reserved for the bride." },
+      a: "We kindly ask our guests to wear formal or semi-formal attire in the blues of our motif, and to refrain from wearing white, as it is traditionally reserved for the bride." },
     { q: "Where can we park?",
       a: "Both San Carlos Borromeo Cathedral Parish and 10.9 Restobar have parking around the premises." },
     { q: "Is there transport to the reception?",
