@@ -299,7 +299,7 @@ window.WEDDING = {
       "KAMIL DREAM VALDERRAMA",
       "SORN ONDREA ALQUIZAR",
       "RIHAN GRETEL S. CUI",
-      "MYTA MAYONETTE C. ALQUIZAR"
+      "Myta Mignonette C. Alquizar"
     ],
     bearers: [
       { label: "Coin Bearer", name: "KIRK JIBREL VALDERRAMA" },
