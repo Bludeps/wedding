@@ -59,7 +59,7 @@ window.WEDDING = {
   /* ---------- Our Story: Emil's own words, verbatim ---------- */
   story: {
     kicker: "A LOVE STORY YEARS IN THE MAKING",
-    heading: "From Familiar Strangers to Forever",
+    heading: "Red Strings of Fate",
     photo: { src: "album/MCH05370-1600.webp", small: "album/MCH05370-800.webp",
              w: 1600, h: 1066,
              alt: "Emil and Shannen looking at each other in the pines, her bouquet of white flowers in the foreground" },
@@ -74,10 +74,24 @@ window.WEDDING = {
   },
 
   /* ---------- The album ---------- */
+  film: {
+    heading: 'Our Love, Our Story',
+    lede: 'A little glimpse into our journey together.',
+    poster: {
+      src: 'film-poster-1600.jpg',
+      srcset: 'film-poster-800.jpg 800w, film-poster-1600.jpg 1600w',
+      w: 1920, h: 1080,
+      alt: 'Emil and Shannen walking arm in arm through the pines'
+    },
+    playLabel: 'Play the film',
+    runtime: '3:09',
+    driveId: '1HEkLuNti_CUvOHTSRWEvfeA3jLnmMmO2',
+    fallbackUrl: 'https://drive.google.com/file/d/1HEkLuNti_CUvOHTSRWEvfeA3jLnmMmO2/view'
+  },
   gallery: {
     kicker: "THE ALBUM",
-    heading: "Golden hour, lantern light",
-    lede: "Photographs from one long weekend in the pines, golden hour, lantern light, the little green caravan, and a fire we did not want to leave.",
+    heading: "Once Upon Our Forever",
+    lede: "Somewhere between a dream and a memory, there was us.",
     quote: { line: "And the light in the trees was doing that thing it does.", label: "GOLDEN HOUR" },
     quoteAfter: 10,
     photos: [
