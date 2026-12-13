@@ -226,6 +226,16 @@ section[id]{scroll-margin-top:3.6rem}
   text-shadow:0 1px 10px rgba(22,32,58,.65);
 }
 .cover__actions{display:flex;flex-direction:column;align-items:center;gap:.75rem}
+/* short phone screens: pull the photograph up and tighten the block so
+   the names never sit on their faces */
+@media (max-width:700px) and (max-height:700px){
+  .cover__bg > img{object-position:center 100%}
+  .cover__inner{padding-block:0 1.1rem}
+  .cover__names{font-size:clamp(2rem,7vw,2.6rem);margin:.15rem 0 .35rem}
+  .cover__eyebrow{font-size:.58rem}
+  .cover__place{margin-bottom:1.1rem}
+}
+
 .cover__actions .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;min-width:min(280px,76vw)}
 .btn--gold{background:var(--gold);border:1px solid var(--gold);color:var(--navy-deep);box-shadow:0 16px 34px -20px rgba(22,32,58,.85)}
 .btn--gold:hover,.btn--gold:focus-visible{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--navy-deep)}
