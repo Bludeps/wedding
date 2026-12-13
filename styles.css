@@ -201,6 +201,19 @@ section[id]{scroll-margin-top:3.6rem}
     rgba(16,22,38,.84) 100%);
 }
 .cover__eyebrow{color:var(--cream);opacity:.94;text-shadow:0 1px 12px rgba(22,32,58,.6)}
+.cover__crest{
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(.9rem,4vw,2rem);margin:.2rem 0 0;
+}
+.cover__icon{display:block;flex:0 0 auto;color:var(--gold-soft)}
+.cover__icon svg{display:block;width:clamp(2rem,6.4vw,2.9rem);height:auto}
+@media (max-width:560px){
+  .cover__crest{flex-direction:column;gap:.45rem}
+  .cover__icon--church{order:1}
+  .cover__names{order:2}
+  .cover__icon--glasses{order:3}
+  .cover__icon svg{width:1.75rem}
+}
 .cover__names{
   font-size:clamp(2.7rem,8.4vw,4.8rem);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
