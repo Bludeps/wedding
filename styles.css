@@ -767,12 +767,13 @@ section[id]{scroll-margin-top:3.6rem}
 .lb__btn{
   position:absolute;width:48px;height:48px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
-  background:rgba(253,247,241,.1);color:var(--cream);
-  border:1px solid rgba(253,247,241,.4);
+  background:rgba(16,22,38,.72);color:var(--cream);
+  border:1px solid rgba(253,247,241,.45);
+  box-shadow:0 6px 18px -8px rgba(0,0,0,.6);
   font-size:1.25rem;line-height:1;cursor:pointer;
   transition:background-color .3s ease;
 }
-.lb__btn:hover,.lb__btn:focus-visible{background:rgba(253,247,241,.24)}
+.lb__btn:hover,.lb__btn:focus-visible{background:rgba(16,22,38,.92)}
 .lb__prev{left:clamp(.5rem,3vw,2rem);top:50%;transform:translateY(-50%)}
 .lb__next{right:clamp(.5rem,3vw,2rem);top:50%;transform:translateY(-50%)}
 .lb__close{top:clamp(.5rem,3vw,1.6rem);right:clamp(.5rem,3vw,1.6rem)}
