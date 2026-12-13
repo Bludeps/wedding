@@ -22,7 +22,7 @@
 <link rel="canonical" href="https://bludeps.github.io/wedding/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F2A4A'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' fill='%23FDF7F1' text-anchor='middle'%3EE%26S%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -62,8 +62,9 @@
     <div class="invite__grid">
       <figure class="invite__photo">
         <picture>
-          <source type="image/webp" srcset="hero-640.webp?v=6 640w, hero-1365.webp?v=6 1092w" sizes="(min-width:768px) 44vw, 100vw">
-          <img src="hero.jpg?v=6" width="1092" height="1365" alt="Emil and Shannen laughing together in the forest, her hand resting on his chest" decoding="async">
+          <source type="image/webp" media="(min-width:768px)" srcset="hero-wide.webp?v=7">
+          <source type="image/webp" srcset="hero-640.webp?v=7 640w, hero-1365.webp?v=7 1092w" sizes="(min-width:768px) 44vw, 100vw">
+          <img src="hero.jpg?v=7" width="1092" height="1365" alt="Emil and Shannen laughing together in the forest, her hand resting on his chest" decoding="async">
         </picture>
       </figure>
       <div class="invite__panel">
@@ -96,6 +97,17 @@
         <a class="btn btn--solid invite__rsvp" id="inviteRsvp" href="#" target="_blank" rel="noopener">CONFIRM YOUR ATTENDANCE</a>
       </div>
     </div>
+  </section>
+
+  <section class="countdown" id="countdown">
+    <p class="countdown__label">COUNTING DOWN TO <span id="cdTime">9:00 AM</span> · <span id="cdDate">JANUARY 9, 2027</span></p>
+    <div class="countdown__grid" id="cdGrid" aria-hidden="true">
+      <div class="cd"><span class="cd__num" id="cdDays">--</span><span class="cd__unit">Days</span></div>
+      <div class="cd"><span class="cd__num" id="cdHours">--</span><span class="cd__unit">Hours</span></div>
+      <div class="cd"><span class="cd__num" id="cdMins">--</span><span class="cd__unit">Minutes</span></div>
+      <div class="cd"><span class="cd__num" id="cdSecs">--</span><span class="cd__unit">Seconds</span></div>
+    </div>
+    <p class="countdown__done" id="cdDone" hidden>Today is the day. We cannot wait to celebrate with you.</p>
   </section>
 
   <!-- ===================== OUR WEDDING INVITATION (THE PRINTED PAGES) ===================== -->
@@ -197,16 +209,6 @@
     <p class="film__fallback"><a id="filmLink" href="https://drive.google.com/file/d/1HEkLuNti_CUvOHTSRWEvfeA3jLnmMmO2/view" target="_blank" rel="noopener">Open the film on Google Drive</a></p>
   </section>
 
-  <section class="countdown" id="countdown">
-    <p class="countdown__label">COUNTING DOWN TO <span id="cdTime">9:00 AM</span> · <span id="cdDate">JANUARY 9, 2027</span></p>
-    <div class="countdown__grid" id="cdGrid">
-      <div class="cd"><span class="cd__num" id="cdDays">--</span><span class="cd__unit">Days</span></div>
-      <div class="cd"><span class="cd__num" id="cdHours">--</span><span class="cd__unit">Hours</span></div>
-      <div class="cd"><span class="cd__num" id="cdMins">--</span><span class="cd__unit">Minutes</span></div>
-      <div class="cd"><span class="cd__num" id="cdSecs">--</span><span class="cd__unit">Seconds</span></div>
-    </div>
-    <p class="countdown__done" id="cdDone" hidden>Today is the day. We cannot wait to celebrate with you.</p>
-  </section>
 
   <!-- ===================== PARENTS & SPONSORS ===================== -->
   <section class="sponsors" id="sponsors">
@@ -388,9 +390,28 @@
     <p class="iv__hint">Swipe or use the arrows · Tap the page to zoom</p>
   </div>
 
+
+  <!-- ===================== THE FILM, IN A POP-UP ===================== -->
+  <div class="film-modal" id="filmModal" role="dialog" aria-modal="true" aria-label="Our Love, Our Story, the film" hidden>
+    <div class="film-modal__box">
+      <div class="film-modal__bar">
+        <button class="film-modal__btn" id="filmModalFs" type="button" aria-label="Full screen" title="Full screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="film-modal__btn" id="filmModalClose" type="button" aria-label="Close the film" title="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <video class="film-modal__video" id="filmModalVideo" controls playsinline preload="none"
+             poster="film-poster-800.jpg" data-src="film-720.mp4"></video>
+      <p class="film-modal__cap">If the film does not play here,
+        <a id="filmModalLink" href="https://drive.google.com/file/d/1HEkLuNti_CUvOHTSRWEvfeA3jLnmMmO2/view" target="_blank" rel="noopener">open it on Google Drive</a>.</p>
+    </div>
+  </div>
+
 </main>
 
-<script src="content.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="content.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
