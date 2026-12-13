@@ -49,7 +49,7 @@ window.WEDDING = {
     label: "CONFIRM YOUR ATTENDANCE",
     url: "https://script.google.com/macros/s/AKfycbzKV8XJ0lO4XC31xisDoGusx-bOzBbBP_dN67CpdbR_fYKA1SV7oPlGOAQ2_HeiGXzicg/exec",
     deadline: "SUNDAY, DECEMBER 27",
-    note: "One reply per guest. Please reply only for your household."
+    note: "One reply per household, please."
   },
 
   /* Seats reserved line: shown only when seatLine.enabled is true and a
@@ -156,6 +156,16 @@ window.WEDDING = {
       title: "A Note on Gifts",
       text: "Your presence at our wedding is the greatest gift we could ever receive. However, should you wish to bless us with a gift, a monetary contribution toward our future together would be sincerely appreciated."
     },
+    /* Gift QR codes. Each is the artwork as supplied, displayed at ~190 CSS px,
+       with a one-word label and nothing transcribed from the codes. */
+    giftQrs: [
+      { label: "Wise", src: "gift-qr-wise.png", w: 380, h: 380,
+        alt: "QR code for a gift through Wise",
+        saveName: "Wise-QR-Emil-and-Shannen.png" },
+      { label: "BPI", src: "gift-qr-bpi.png", w: 380, h: 380,
+        alt: "QR code for a gift through BPI",
+        saveName: "BPI-QR-Emil-and-Shannen.png" }
+    ],
     timelineLabel: "Timeline",
     timeline: [
       { label: "CEREMONY", icon: "rings" },
@@ -165,6 +175,26 @@ window.WEDDING = {
       { label: "PARTY / MUSIC", icon: "music" }
     ]
   },
+
+  /* FAQ — confirmed facts only, worded from what the invitation and this
+     page already state. No arrival time, no parking, no transport, and no
+     plus-one rule beyond what the RSVP form itself enforces. */
+  faq: [
+    { q: "When and where is the ceremony?",
+      a: "Saturday, January 9, 2027 at nine in the morning, at San Carlos Borromeo Cathedral Parish, San Carlos City, Negros Occidental." },
+    { q: "Where is the reception?",
+      a: "At 10.9 Restobar, San Carlos City, immediately after the ceremony." },
+    { q: "What should I wear?",
+      a: "Semi-formal attire in our motif of navy blue and blush pink. We kindly ask guests to avoid white and black, denim jeans, shorts and slippers." },
+    { q: "When do I need to reply?",
+      a: "On or before Sunday, December 27, 2026." },
+    { q: "How do I reply?",
+      a: "Tap Confirm your attendance anywhere on this page, or scan the QR code in the RSVP section. One reply per household, please." },
+    { q: "My name is not in the RSVP list.",
+      a: "Message us on Messenger or call 09764276176 and we will add you." },
+    { q: "Are gifts expected?",
+      a: "Your presence at our wedding is the greatest gift we could ever receive. Should you wish to bless us with a gift, a monetary contribution toward our future together would be sincerely appreciated." }
+  ],
 
   closing: {
     line: "WE LOOK FORWARD TO CELEBRATING WITH YOU!",
