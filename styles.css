@@ -613,3 +613,11 @@ section[id]{scroll-margin-top:2.6rem}
 @media (min-width:1024px){
   .details__grid{grid-template-columns:1fr 1fr 1fr}
 }
+
+/* cover: stacked names, primary and secondary actions */
+.cover__names{display:flex;flex-direction:column;align-items:center;line-height:1.02;gap:0}
+.cover__names .amp{font-size:.52em;padding:.06em 0;line-height:1}
+.cover__actions{display:flex;flex-direction:column;align-items:center;gap:.7rem;margin-top:1.4rem}
+.cover__actions .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;min-width:min(300px,78vw)}
+.btn--ghost{background:transparent;border:1px solid rgba(31,42,74,.45);color:#7A5C33}
+.btn--ghost:hover,.btn--ghost:focus-visible{background:#7A5C33;border-color:#7A5C33;color:var(--cream)}

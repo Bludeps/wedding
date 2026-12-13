@@ -173,6 +173,9 @@
   setText('rsvpDeadline', W.rsvp.deadline);
   setText('rsvpSubNote', W.rsvp.note);
 
+  var coverRsvp = $('coverRsvp');
+  if (coverRsvp) coverRsvp.href = W.rsvp.url;
+
   var rsvpBtn = $('rsvpBtn');
   if (rsvpBtn) {
     rsvpBtn.href = W.rsvp.url;
