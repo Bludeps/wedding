@@ -233,8 +233,8 @@ window.WEDDING = {
   parents: {
     groomLabel: "Parents of the Groom",
     brideLabel: "Parents of the Bride",
-    groom: ["BENITO S. CARBAJOSA, JR.", "Dr. Elizabeth Q. Enanoria-Carbajosa"],
-    bride: ["ARN A. CUI", "CATHERINE A. CUI"]
+    groom: ["Mr. Benito S. Carbajosa, Jr.", "Dr. Elizabeth Q. Enanoria-Carbajosa"],
+    bride: ["Mr. Arn A. Cui", "Mrs. Catherine A. Cui"]
   },
 
   principalSponsors: {
