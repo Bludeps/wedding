@@ -56,6 +56,166 @@ window.WEDDING = {
      number is supplied (per household, from the RSVP data later). */
   seatLine: { enabled: false, seats: null },
 
+  /* ---------- Our Story: Emil's own words, verbatim ---------- */
+  story: {
+    kicker: "A LOVE STORY YEARS IN THE MAKING",
+    heading: "From Familiar Strangers to Forever",
+    photo: { src: "album/MCH05370-1600.webp", small: "album/MCH05370-800.webp",
+             w: 1600, h: 1066,
+             alt: "Emil and Shannen looking at each other in the pines, her bouquet of white flowers in the foreground" },
+    body: [
+        "Some love stories begin with a grand introduction. Ours began with two strangers who didn't even know they had already met.",
+        "Back in 2013, at Colegio de Sto. Tomas-Recoletos, our paths first crossed at the school gate. We were both familiar with the struggle of being late for the flag ceremony — perhaps that was our first thing in common. We never spoke, never exchanged names, and never imagined that the stranger standing nearby would someday become someone so important.",
+        "Fast forward to October 1, 2023. Life brought us together once again, this time with a little more purpose. We finally met, shared our first date at Paseo in Centermall, and what started as a simple day together became the beginning of something wonderful.",
+        "From that day on, things only got better. One date turned into countless memories, conversations turned into a deeper connection, and two once-strangers slowly became each other's home.",
+        "Looking back, perhaps we were never really strangers after all. We were just two people whose story hadn't started yet.",
+        "And now, after all the unexpected turns, we're ready to write our favorite chapter yet — forever."
+  ]
+  },
+
+  /* ---------- The album ---------- */
+  gallery: {
+    kicker: "THE ALBUM",
+    heading: "Golden hour, lantern light",
+    lede: "Photographs from one long weekend in the pines, golden hour, lantern light, the little green caravan, and a fire we did not want to leave.",
+    quote: { line: "And the light in the trees was doing that thing it does.", label: "GOLDEN HOUR" },
+    quoteAfter: 10,
+    photos: [
+        {
+              "id": "MCH05307",
+              "w": 800,
+              "h": 533,
+              "alt": "Emil and Shannen holding each other in the pines, low sun flaring between the trees"
+        },
+        {
+              "id": "MCH05400",
+              "w": 800,
+              "h": 533,
+              "alt": "The two of them standing small in a wide stand of pine trees"
+        },
+        {
+              "id": "MCH05426",
+              "w": 800,
+              "h": 533,
+              "alt": "Emil and Shannen sitting on a fallen log among tall trees"
+        },
+        {
+              "id": "MCH05576",
+              "w": 800,
+              "h": 533,
+              "alt": "The couple sitting on the grass at the foot of a big trunk"
+        },
+        {
+              "id": "MCH05558",
+              "w": 800,
+              "h": 533,
+              "alt": "Close view of them reading together, a bouquet of white flowers between them"
+        },
+        {
+              "id": "MCH05560",
+              "w": 800,
+              "h": 1200,
+              "alt": "Hands turning the pages of a book beside a bunch of white flowers"
+        },
+        {
+              "id": "MCH05403",
+              "w": 800,
+              "h": 1200,
+              "alt": "Shannen holding a bouquet of white flowers against her cream dress"
+        },
+        {
+              "id": "MCH05579",
+              "w": 800,
+              "h": 1200,
+              "alt": "Emil and Shannen standing close in the golden light"
+        },
+        {
+              "id": "MCH05588",
+              "w": 800,
+              "h": 533,
+              "alt": "The two of them embracing in warm evening light"
+        },
+        {
+              "id": "MCH05591",
+              "w": 800,
+              "h": 533,
+              "alt": "Close embrace, her bouquet of white flowers against his shoulder"
+        },
+        {
+              "id": "MCH05609",
+              "w": 800,
+              "h": 1200,
+              "alt": "The couple walking through the trees at dusk with a small lantern"
+        },
+        {
+              "id": "MCH05637",
+              "w": 800,
+              "h": 533,
+              "alt": "Emil and Shannen facing each other with a lantern held between them"
+        },
+        {
+              "id": "MCH05835",
+              "w": 800,
+              "h": 533,
+              "alt": "Sitting outside the green caravan at night, one of them holding a guitar"
+        },
+        {
+              "id": "MCH05845",
+              "w": 800,
+              "h": 533,
+              "alt": "The two of them sitting by the caravan with a book, lit from the doorway"
+        },
+        {
+              "id": "MCH05854",
+              "w": 800,
+              "h": 533,
+              "alt": "The green and cream caravan at night, its windows glowing"
+        },
+        {
+              "id": "MCH05902",
+              "w": 800,
+              "h": 533,
+              "alt": "Emil and Shannen seen through the rain-speckled caravan window, hands raised"
+        },
+        {
+              "id": "MCH05935",
+              "w": 800,
+              "h": 533,
+              "alt": "The caravan window lit from inside, seen from across the dark grass"
+        },
+        {
+              "id": "MCH05960",
+              "w": 800,
+              "h": 533,
+              "alt": "The front of the caravan at night, the name Bailey across the top"
+        },
+        {
+              "id": "MCH05976",
+              "w": 800,
+              "h": 533,
+              "alt": "Inside the caravan, the two of them reading on the bed"
+        },
+        {
+              "id": "MCH06066",
+              "w": 800,
+              "h": 533,
+              "alt": "Emil and Shannen laughing beside the fire, sparks in the air"
+        },
+        {
+              "id": "MCH06086",
+              "w": 800,
+              "h": 533,
+              "alt": "The couple sitting close by the campfire"
+        },
+        {
+              "id": "MCH06090",
+              "w": 800,
+              "h": 533,
+              "alt": "Emil and Shannen leaning into each other by the fire"
+        }
+  ]
+  },
+
   parents: {
     groomLabel: "Parents of the Groom",
     brideLabel: "Parents of the Bride",
