@@ -1150,8 +1150,11 @@ body.iv-open{overflow:hidden}
 @media (max-width:767.98px){
   /* The invitation and the RSVP button come first, then the rest of the panel.
      Order only: every line of copy and every link is unchanged. */
-  .invite__panel{display:flex;flex-direction:column;padding-top:1.5rem;padding-bottom:2.2rem}
-  .invite__panel > .eyebrow{order:1;margin-bottom:.45rem;padding-right:calc(min(32%,130px) + 10px)}
+  .invite__panel{display:flex;flex-direction:column;padding-top:1.9rem;padding-bottom:2.2rem}
+  /* the sprig sits above this line, never beside it, so the line keeps the full
+     width and centres on the same axis as the names and the date. The negative
+     right margin absorbs the trailing letter-space, as the site does elsewhere. */
+  .invite__panel > .eyebrow{order:1;margin-bottom:.45rem;padding-right:0;margin-right:-.16em}
   .invite__panel > .invite__names{order:2;font-size:clamp(2rem,8.6vw,2.45rem);margin:0 0 .1rem}
   .invite__panel > .dateblock{order:3;margin-top:.85rem}
   .invite__panel > .invite__time{order:4;margin-top:.65rem}
@@ -1159,20 +1162,24 @@ body.iv-open{overflow:hidden}
   .invite__panel > .invite__rsvp{order:6;margin-top:1.05rem;min-height:46px;padding-top:.75rem;padding-bottom:.75rem;font-size:.78rem;letter-spacing:.16em}
   .invite__panel > .invite__request{order:7;margin-top:1.3rem}
   .invite__panel > .invite__artlink{order:8;margin-top:.5rem}
+  /* ceremony block, then the reception block, each: mark, name, city.
+     The two city lines are different venues that happen to share a city, so
+     they are ordered per element by id, never by class. */
   .invite__panel > .venue__mark{order:9}
   .invite__panel > .venue{order:10}
-  .invite__panel > .venue__addr{order:11}
-  .invite__panel > .reception__label{order:12}
-  .invite__panel > .reception__name{order:13}
-  .invite__panel > .venue__mark--reception{order:14}
-  /* the sprig keeps its corner but the eyebrow reserves its column, so the two
-     cannot touch at any width */
-  .invite__floral{width:min(32%,130px)}
+  .invite__panel > #ceremonyAddr{order:11}
+  .invite__panel > .venue__mark--reception{order:12}
+  .invite__panel > .reception__label{order:13}
+  .invite__panel > .reception__name{order:14}
+  .invite__panel > #receptionAddr{order:15}
+  /* the sprig hangs in the panel's top corner, above the eyebrow's band */
+  .invite__floral{width:min(28%,112px);top:-26px}
 }
 @media (min-width:768px){
-  /* the sprig starts below the fixed navigation instead of behind it */
+  /* the sprig starts below the fixed navigation instead of behind it, and the
+     eyebrow is centred on the panel axis rather than reserving a column */
   .invite__floral{top:77px;width:min(28%,150px)}
-  .invite__panel > .eyebrow{padding-right:calc(min(28%,150px) + 12px)}
+  .invite__panel > .eyebrow{padding-right:0;margin-right:-.16em}
 }
 
 /* film pop-up */
@@ -1190,3 +1197,7 @@ body.iv-open{overflow:hidden}
   .film-modal{padding:10px}
   .film-modal__bar{position:static;justify-content:flex-end;margin-bottom:8px}
 }
+
+/* printed-invitation gallery: the page title sits above its artwork */
+.artwork__page{display:flex;flex-direction:column}
+.artwork__cap{order:-1;margin:0 -.24em .7rem 0}
