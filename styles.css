@@ -160,7 +160,7 @@ section[id]{scroll-margin-top:3.6rem}
    COVER
    Full-bleed photograph with the invitation copy over it: the
    names in script, the date and place under them, OPEN
-   INVITATION and RSVP NOW, and a scroll cue at the foot. A
+   INVITATION and RSVP NOW. A
    navy-tinted scrim keeps the script readable over the bright
    forest light without greying the picture out.
    ============================================================ */
@@ -218,20 +218,6 @@ section[id]{scroll-margin-top:3.6rem}
 .btn--gold:hover,.btn--gold:focus-visible{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--navy-deep)}
 .btn--onphoto{background:transparent;border:1px solid rgba(253,247,241,.8);color:var(--cream)}
 .btn--onphoto:hover,.btn--onphoto:focus-visible{background:rgba(253,247,241,.16);border-color:var(--cream);color:#fff}
-.cover__scroll{
-  position:absolute;left:50%;bottom:clamp(1rem,3.4vw,1.8rem);transform:translateX(-50%);
-  z-index:2;margin:0;padding:.4rem .8rem;
-  font-family:var(--display);font-size:.6rem;letter-spacing:.36em;text-transform:uppercase;
-  /* the trailing letter-space would pull the word off the page axis by
-     .18em; the indent puts the ink back on centre */
-  text-indent:.36em;
-  color:rgba(253,247,241,.88);background:none;border:0;cursor:pointer;
-  text-shadow:0 1px 10px rgba(22,32,58,.6);
-}
-.cover__scroll::after{
-  content:"";display:block;width:1px;height:24px;margin:.55rem auto 0;
-  background:linear-gradient(to bottom, rgba(253,247,241,.8), rgba(253,247,241,0));
-}
 
 /* the two cover actions sit side by side once there is room */
 @media (min-width:560px){
@@ -243,7 +229,6 @@ section[id]{scroll-margin-top:3.6rem}
   .cover__inner{padding-block:1.4rem 3.2rem}
   .cover__names{font-size:clamp(2.1rem,4.6vw,2.9rem);margin:.25rem 0 .5rem}
   .cover__place{margin-bottom:1rem}
-  .cover__scroll{display:none}
 }
 
 /* ============================================================

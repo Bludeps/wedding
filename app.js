@@ -468,11 +468,6 @@
   }
   if (openBtn) openBtn.addEventListener('click', openInvitation);
 
-  /* the scroll cue at the foot of the cover does the same as OPEN INVITATION,
-     so it is not a dead hint */
-  var scrollCue = $('scrollCue');
-  if (scrollCue) scrollCue.addEventListener('click', openInvitation);
-
   /* preview helper: ?open=1 renders the invitation without the cover */
   if (/[?&]open=1/.test(location.search) && cover && main) {
     main.hidden = false;
