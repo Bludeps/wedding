@@ -394,7 +394,7 @@ window.WEDDING = {
     { q: "When do I need to reply?",
       a: "On or before Sunday, December 27, 2026." },
     { q: "How do I reply?",
-      a: "Tap Confirm your attendance anywhere on this page, or scan the QR code in the RSVP section. One reply per household, please." },
+      a: "Tap Confirm your attendance in the RSVP section at the end of this page. One reply per household, please." },
     { q: "Can I change my reply?",
       a: "Yes. Open the form again from this page, or message us on Messenger." },
     { q: "My name is not in the RSVP list.",
@@ -415,7 +415,7 @@ window.WEDDING = {
 
   closing: {
     line: "WE LOOK FORWARD TO CELEBRATING WITH YOU!",
-    note: "Kindly confirm your attendance by reaching out to Emil on 09764276176. You may scan the QR code as well.",
+    note: "Kindly confirm your attendance by reaching out to Emil on 09764276176.",
     subNote: ""
   }
 };

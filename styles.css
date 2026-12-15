@@ -1235,3 +1235,15 @@ body.iv-open{overflow:hidden}
 .rsvp--night .dir__cta{color:var(--gold-soft)}
 .rsvp--night .rsvp-qr img{border-color:rgba(253,247,241,.45)}
 .rsvp--night .rsvp-qr figcaption{color:rgba(253,247,241,.75)}
+
+/* the QR is gone from this band, so the button carries it: larger type,
+   deeper padding, and the space the QR left folded into the spacing below */
+.rsvp--night .btn--solid{
+  font-size:clamp(.8rem,3.2vw,.98rem);
+  letter-spacing:.3em;
+  padding:1.5rem calc(clamp(1.7rem,6vw,3rem) - .15em) 1.5rem calc(clamp(1.7rem,6vw,3rem) + .15em);
+  min-width:min(430px,86vw);
+  box-shadow:0 28px 52px -28px rgba(0,0,0,.9);
+}
+.rsvp--night .rsvp__deadline{margin-top:2.2rem}
+.rsvp--night .contact-row{margin:2.6rem 0 2.8rem}
