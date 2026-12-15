@@ -1198,3 +1198,40 @@ body.iv-open{overflow:hidden}
 /* printed-invitation gallery: the page title sits above its artwork */
 .artwork__page{display:flex;flex-direction:column}
 .artwork__cap{order:-1;margin:0 -.24em .7rem 0}
+
+/* ============================================================
+   RSVP treatment A: the night close
+   The invitation ends on the same navy as the countdown band,
+   cream and gold type, a gold call to action.
+   ============================================================ */
+.rsvp--night{
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(246,216,216,.16), transparent 62%),
+    var(--navy);
+  color:var(--cream);
+}
+.rsvp--night .wrap--narrow{padding-block:clamp(3.4rem,10vw,5.6rem)}
+.rsvp--night .closing-line{
+  color:var(--cream);
+  border-top:1px solid rgba(176,141,87,.55);
+  padding-top:clamp(1.7rem,5vw,2.3rem);
+}
+.rsvp--night .rsvp__note{color:rgba(253,247,241,.88)}
+.rsvp--night .seatline{color:var(--gold-soft)}
+.rsvp--night .rsvp__deadline{color:var(--gold-soft)}
+.rsvp--night .rsvp__sub{color:rgba(253,247,241,.78)}
+.rsvp--night .btn--solid{
+  background:var(--gold);border-color:var(--gold);color:var(--navy-deep);
+  box-shadow:0 22px 44px -24px rgba(0,0,0,.85);
+}
+.rsvp--night .btn--solid:hover,.rsvp--night .btn--solid:focus-visible{
+  background:var(--gold-soft);border-color:var(--gold-soft);color:var(--navy-deep);
+}
+.rsvp--night .contact-link{color:var(--cream);border-bottom-color:rgba(176,141,87,.75)}
+.rsvp--night .contact-link:hover,.rsvp--night .contact-link:focus-visible{color:var(--gold-soft);border-bottom-color:var(--gold-soft)}
+.rsvp--night .dir{background:rgba(253,247,241,.07);border-color:rgba(253,247,241,.26)}
+.rsvp--night .dir__label{color:rgba(253,247,241,.72)}
+.rsvp--night .dir__name{color:var(--cream)}
+.rsvp--night .dir__cta{color:var(--gold-soft)}
+.rsvp--night .rsvp-qr img{border-color:rgba(253,247,241,.45)}
+.rsvp--night .rsvp-qr figcaption{color:rgba(253,247,241,.75)}
