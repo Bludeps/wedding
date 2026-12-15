@@ -21,6 +21,17 @@
   /* ---------- cover + invitation ---------- */
   setText('coverGroom', W.couple.groomShort);
   setText('coverBride', W.couple.brideShort);
+  var coverWelcome = $('coverWelcome');
+  if (coverWelcome) {
+    var wl = W.welcome || {};
+    var wlHeading = wl.heading || '', wlBody = wl.body || '';
+    setText('coverWelcomeTitle', wlHeading);
+    setText('coverWelcomeBody', wlBody);
+    var t = $('coverWelcomeTitle'), b = $('coverWelcomeBody');
+    if (t) t.hidden = !wlHeading;
+    if (b) b.hidden = !wlBody;
+    coverWelcome.hidden = !(wlHeading || wlBody);
+  }
   setText('coverDate', W.wedding.dateLong);
   setText('invGroom', W.couple.groomShort);
   setText('invBride', W.couple.brideShort);
@@ -252,18 +263,10 @@
   setText('rsvpSubNote', W.rsvp.note);
   setText('closingSubNote', W.closing.subNote);
 
-  var navRsvp = $('navRsvp');
-  if (navRsvp) navRsvp.href = W.rsvp.url;
-
   var rsvpBtn = $('rsvpBtn');
   if (rsvpBtn) {
     rsvpBtn.href = W.rsvp.url;
     rsvpBtn.textContent = W.rsvp.label;
-  }
-  var inviteRsvp = $('inviteRsvp');
-  if (inviteRsvp) {
-    inviteRsvp.href = W.rsvp.url;
-    inviteRsvp.textContent = W.rsvp.label;
   }
 
   var seatLine = $('seatLine');
@@ -572,7 +575,11 @@
     var nav = document.getElementById('nav');
     if (nav) nav.hidden = false;
     document.body.classList.add('is-open');
-    setTimeout(function () { cover.style.display = 'none'; }, 950);
+    setTimeout(function () {
+      cover.style.display = 'none';
+      var invite = document.getElementById('invitation');
+      if (invite) invite.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 950);
     window.scrollTo({ top: 0, behavior: 'auto' });
     var heading = main.querySelector('.invite__panel');
     if (heading) {

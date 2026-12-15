@@ -11,6 +11,13 @@ window.WEDDING = {
     brideShort: "Shannen"
   },
 
+  /* Hero welcome: Emil's own words, used exactly as he wrote them. Leave the
+     body empty to hide the whole block. */
+  welcome: {
+    heading: "Welcome to Our Invitation",
+    body: "Take your time. From the first page to the last, every little detail is a part of our story. We're so happy to share it with you."
+  },
+
   wedding: {
     /* Countdown target. 9:00 AM Philippine time, January 9, 2027. */
     iso: "2027-01-09T09:00:00+08:00",
@@ -48,7 +55,7 @@ window.WEDDING = {
   rsvp: {
     label: "CONFIRM YOUR ATTENDANCE",
     url: "https://script.google.com/macros/s/AKfycbzKV8XJ0lO4XC31xisDoGusx-bOzBbBP_dN67CpdbR_fYKA1SV7oPlGOAQ2_HeiGXzicg/exec",
-    deadline: "SUNDAY, DECEMBER 27",
+    deadline: "SUNDAY, DECEMBER 27, 2026",
     note: "One reply per household, please."
   },
 
@@ -391,7 +398,7 @@ window.WEDDING = {
     { q: "Can I change my reply?",
       a: "Yes. Open the form again from this page, or message us on Messenger." },
     { q: "My name is not in the RSVP list.",
-      a: "Message us on Messenger or call 09764276176 and we will add you." },
+      a: "Message us on Messenger or call 09764276176 and we will check our guest list for you." },
     { q: "Can I bring someone who was not invited?",
       a: "We can only accommodate the guests named on the invitation." },
     { q: "Are children invited?",
@@ -409,6 +416,6 @@ window.WEDDING = {
   closing: {
     line: "WE LOOK FORWARD TO CELEBRATING WITH YOU!",
     note: "Kindly confirm your attendance by reaching out to Emil on 09764276176. You may scan the QR code as well.",
-    subNote: "If your name is not in the list, message us on Messenger or call us and we will add you."
+    subNote: ""
   }
 };

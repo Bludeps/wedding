@@ -22,7 +22,7 @@
 <link rel="canonical" href="https://bludeps.github.io/wedding/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F2A4A'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' fill='%23FDF7F1' text-anchor='middle'%3EE%26S%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -39,8 +39,12 @@
     <h1 class="script cover__names"><span id="coverGroom">Emil</span><span class="amp">&amp;</span><span id="coverBride">Shannen</span></h1>
     <p class="cover__date" id="coverDate">JANUARY 09, 2027</p>
     <p class="cover__place">San Carlos City, Negros Occidental</p>
+    <div class="cover__welcome" id="coverWelcome" hidden>
+      <p class="cover__welcomeTitle" id="coverWelcomeTitle"></p>
+      <p class="cover__welcomeBody" id="coverWelcomeBody"></p>
+    </div>
     <div class="cover__actions">
-      <button class="btn btn--gold" id="openBtn" type="button">OPEN INVITATION</button>
+      <button class="btn btn--gold" id="openBtn" type="button">EXPLORE OUR INVITATION</button>
     </div>
   </div>
 </div>
@@ -52,7 +56,6 @@
   <a href="#entourage">Entourage</a>
   <a href="#details">Details</a>
   <a href="#rsvp">RSVP</a>
-  <a class="nav__rsvp" id="navRsvp" href="#" target="_blank" rel="noopener">RSVP NOW</a>
 </nav>
 
 <main id="main" class="main" hidden>
@@ -94,7 +97,6 @@
         <p class="script reception__name" id="receptionName">10.9 Restobar</p>
         <p class="venue__addr" id="receptionAddr">SAN CARLOS CITY, NEGROS OCCIDENTAL</p>
 
-        <a class="btn btn--solid invite__rsvp" id="inviteRsvp" href="#" target="_blank" rel="noopener">CONFIRM YOUR ATTENDANCE</a>
       </div>
     </div>
   </section>
@@ -176,40 +178,6 @@
     </div>
   </section>
 
-  <!-- ===================== COUNTDOWN ===================== -->
-  <!-- ===================== OUR STORY ===================== -->
-  <section class="story" id="story">
-    <div class="story__grid">
-      <div class="story__text">
-        <p class="eyebrow" id="storyKicker">A LOVE STORY YEARS IN THE MAKING</p>
-        <h2 class="script section-title" id="storyHeading">Red Strings of Fate</h2>
-        <div class="story__body" id="storyBody"></div>
-      </div>
-      <figure class="story__photo">
-        <img id="storyPhoto" src="album/MCH05370-800.webp" width="1600" height="1066" loading="lazy" decoding="async" alt="">
-      </figure>
-    </div>
-  </section>
-
-  <section class="film" id="film">
-    <div class="film__head">
-      <h2 class="script section-title" id="filmHeading">Our Love, Our Story</h2>
-      <p class="film__lede" id="filmLede">A little glimpse into our journey together.</p>
-    </div>
-    <div class="film__frame" id="filmFrame">
-      <video class="film__teaser" id="filmTeaser" src="film-loop.mp4" poster="film-poster-800.jpg"
-             muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-      <button class="film__poster" id="filmPlay" type="button">
-        <img id="filmPoster" src="film-poster-1600.jpg" srcset="film-poster-800.jpg 800w, film-poster-1600.jpg 1600w" sizes="(min-width:900px) 900px, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Emil and Shannen walking arm in arm through the pines">
-        <span class="film__veil" aria-hidden="true"></span>
-        <span class="film__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
-        <span class="film__hint" id="filmHint">Play the film</span>
-      </button>
-    </div>
-    <p class="film__fallback"><a id="filmLink" href="https://drive.google.com/file/d/1HEkLuNti_CUvOHTSRWEvfeA3jLnmMmO2/view" target="_blank" rel="noopener">Open the film on Google Drive</a></p>
-  </section>
-
-
   <!-- ===================== PARENTS & SPONSORS ===================== -->
   <section class="sponsors" id="sponsors">
     <div class="wrap">
@@ -270,6 +238,38 @@
 
   </section>
 
+  <section class="story" id="story">
+    <div class="story__grid">
+      <div class="story__text">
+        <p class="eyebrow" id="storyKicker">A LOVE STORY YEARS IN THE MAKING</p>
+        <h2 class="script section-title" id="storyHeading">Red Strings of Fate</h2>
+        <div class="story__body" id="storyBody"></div>
+      </div>
+      <figure class="story__photo">
+        <img id="storyPhoto" src="album/MCH05370-800.webp" width="1600" height="1066" loading="lazy" decoding="async" alt="">
+      </figure>
+    </div>
+  </section>
+
+  <section class="film" id="film">
+    <div class="film__head">
+      <h2 class="script section-title" id="filmHeading">Our Love, Our Story</h2>
+      <p class="film__lede" id="filmLede">A little glimpse into our journey together.</p>
+    </div>
+    <div class="film__frame" id="filmFrame">
+      <video class="film__teaser" id="filmTeaser" src="film-loop.mp4" poster="film-poster-800.jpg"
+             muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <button class="film__poster" id="filmPlay" type="button">
+        <img id="filmPoster" src="film-poster-1600.jpg" srcset="film-poster-800.jpg 800w, film-poster-1600.jpg 1600w" sizes="(min-width:900px) 900px, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Emil and Shannen walking arm in arm through the pines">
+        <span class="film__veil" aria-hidden="true"></span>
+        <span class="film__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+        <span class="film__hint" id="filmHint">Play the film</span>
+      </button>
+    </div>
+    <p class="film__fallback"><a id="filmLink" href="https://drive.google.com/file/d/1HEkLuNti_CUvOHTSRWEvfeA3jLnmMmO2/view" target="_blank" rel="noopener">Open the film on Google Drive</a></p>
+  </section>
+
+
   <!-- ===================== THE ALBUM ===================== -->
   <section class="gallery" id="gallery">
     <div class="gallery__head">
@@ -313,6 +313,15 @@
     </div>
   </section>
 
+  <!-- ===================== FAQ ===================== -->
+  <section class="faqsec" id="faq">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">GOOD TO KNOW</p>
+      <h2 class="script section-title">A few questions</h2>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
   <!-- ===================== RSVP ===================== -->
   <section class="rsvp" id="rsvp">
     <div class="wrap wrap--narrow">
@@ -347,21 +356,12 @@
         </a>
       </div>
     </div>
-    <!-- ===================== FAQ ===================== -->
-    <section class="faqsec" id="faq">
-      <div class="wrap wrap--narrow">
-        <p class="eyebrow">GOOD TO KNOW</p>
-        <h2 class="script section-title">A few questions</h2>
-        <div class="faq" id="faqList"></div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <p class="script footer__names" id="footerNames">Emil &amp; Shannen</p>
-      <p class="footer__date" id="footerDate">JANUARY 09, 2027</p>
-    </footer>
   </section>
 
+  <footer class="footer">
+    <p class="script footer__names" id="footerNames">Emil &amp; Shannen</p>
+    <p class="footer__date" id="footerDate">JANUARY 09, 2027</p>
+  </footer>
 
   <!-- ===================== LIGHTBOX ===================== -->
   <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
@@ -411,7 +411,7 @@
 
 </main>
 
-<script src="content.js?v=11"></script>
-<script src="app.js?v=7"></script>
+<script src="content.js?v=12"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

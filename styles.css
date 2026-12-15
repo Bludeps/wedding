@@ -102,7 +102,7 @@ a{color:inherit}
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:40;
   display:flex;justify-content:center;gap:clamp(.5rem,3vw,1.6rem);
-  padding:.62rem 6.4rem .62rem .5rem;
+  padding:.62rem .5rem;
   background:rgba(253,247,241,.93);
   backdrop-filter:blur(8px);
   border-bottom:1px solid rgba(176,141,87,.28);
@@ -119,7 +119,7 @@ a{color:inherit}
   white-space:nowrap;
 }
 .nav a:hover,.nav a:focus-visible{color:var(--gold);border-color:var(--gold)}
-section[id]{scroll-margin-top:3.6rem}
+section[id]{scroll-margin-top:4.2rem}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -159,8 +159,8 @@ section[id]{scroll-margin-top:3.6rem}
 /* ============================================================
    COVER
    Full-bleed photograph with the invitation copy over it: the
-   names in script, the date and place under them, OPEN
-   INVITATION and RSVP NOW. A
+   names in script, the date and place under them, and the
+   EXPLORE OUR INVITATION button. A
    navy-tinted scrim keeps the script readable over the bright
    forest light without greying the picture out.
    ============================================================ */
@@ -225,6 +225,22 @@ section[id]{scroll-margin-top:3.6rem}
   margin:0 0 1.9rem;
   text-shadow:0 1px 10px rgba(22,32,58,.65);
 }
+.cover__welcome{margin:0 auto 1.5rem;max-width:26rem}
+.cover__welcome[hidden]{display:none}
+.cover__welcomeTitle{
+  font-family:var(--script);
+  font-size:clamp(1.45rem,5.4vw,1.95rem);line-height:1.15;
+  color:var(--gold-soft);margin:.1rem 0 .45rem;
+  text-shadow:0 1px 12px rgba(22,32,58,.6);
+}
+.cover__welcomeBody{
+  font-family:var(--serif);font-style:italic;
+  color:rgba(253,247,241,.96);
+  font-size:clamp(.88rem,3.2vw,1rem);line-height:1.6;
+  margin:0;
+  text-shadow:0 1px 10px rgba(22,32,58,.65);
+}
+.cover__welcomeTitle[hidden],.cover__welcomeBody[hidden]{display:none}
 .cover__actions{display:flex;flex-direction:column;align-items:center;gap:.75rem}
 /* short phone screens: pull the photograph up and tighten the block so
    the names never sit on their faces */
@@ -258,14 +274,6 @@ section[id]{scroll-margin-top:3.6rem}
    INVITATION
    ============================================================ */
 
-/* Third RSVP entry point: directly under the reception block, before the
-   countdown bar. Same label and destination as the bottom button. */
-.invite__rsvp{
-  display:inline-flex;align-items:center;justify-content:center;
-  align-self:center;
-  min-height:44px;min-width:min(300px,80vw);white-space:nowrap;
-  margin-top:clamp(1.7rem,6vw,2.4rem);
-}
 .invite{background:var(--cream)}
 .invite__grid{display:grid;grid-template-columns:1fr}
 .invite__photo{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--cream-deep)}
@@ -466,9 +474,10 @@ section[id]{scroll-margin-top:3.6rem}
   background:var(--navy);border-color:var(--navy);color:var(--cream);
 }
 
-/* FAQ (now the last content, inside the RSVP band above the footer) */
+/* FAQ: its own band between the details and the RSVP close */
+.faqsec{background:var(--blush-soft);text-align:center}
 .faqsec .section-title{margin-bottom:0}
-.rsvp .faqsec .wrap{padding-top:clamp(1.2rem,4vw,2rem);padding-bottom:clamp(1.2rem,4vw,2rem)}
+.faqsec .wrap{padding-top:clamp(2.4rem,7vw,3.4rem);padding-bottom:clamp(2.4rem,7vw,3.4rem)}
 .faq{max-width:640px;margin:clamp(1.6rem,5vw,2.4rem) auto 0;text-align:left}
 .faq__item{padding-bottom:1.15rem;border-bottom:1px solid rgba(176,141,87,.3)}
 .faq__item:last-child{padding-bottom:0;border-bottom:0}
@@ -688,6 +697,7 @@ section[id]{scroll-margin-top:3.6rem}
   font-family:var(--serif);font-style:italic;
   font-size:clamp(.8rem,3vw,.9rem);color:var(--muted);margin:0;
 }
+.rsvp__sub:empty{display:none}
 .contact-row{
   display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 1.8rem;
   margin:2rem 0 2.4rem;
@@ -972,22 +982,8 @@ section[id]{scroll-margin-top:3.6rem}
 .rsvp-qr img{width:100%;height:auto;display:block;background:#fff;padding:12px;border:1px solid rgba(31,42,74,.18);border-radius:4px}
 .rsvp-qr figcaption{font-family:var(--serif);font-size:.8rem;letter-spacing:.04em;color:var(--muted);text-align:center;margin:0}
 
-/* ---------- nav RSVP button ---------- */
-.nav a.nav__rsvp{
-  position:absolute;right:.55rem;top:50%;transform:translateY(-50%);
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:44px;padding:.35rem .8rem;
-  background:var(--navy);color:var(--cream);text-decoration:none;
-  border:1px solid var(--navy);border-radius:3px;
-  font-family:var(--serif);font-size:clamp(.56rem,2.2vw,.66rem);
-  letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
-}
-.nav a.nav__rsvp:hover,.nav a.nav__rsvp:focus-visible{background:var(--gold-text);border-color:var(--gold-text);color:var(--cream)}
-@media (max-width:560px){
-  .nav a[href="#rsvp"]{display:none}
-}
 @media (max-width:430px){
-  .nav{justify-content:flex-start;gap:.55rem}
+  .nav{justify-content:center;gap:.55rem}
 }
 
 /* ============================================================
@@ -1093,11 +1089,6 @@ body.iv-open{overflow:hidden}
   .iv__stage{padding:clamp(.4rem,1.6vw,.8rem) clamp(2.1rem,7vw,3rem)}
 }
 
-/* the artwork link joins the section nav only where the bar has room for it;
-   below 520px the six items would run under the fixed RSVP NOW button */
-@media (max-width:519px){
-  .nav a[href="#wedding-invitation"]{display:none}
-}
 
 /* ---------- dress code: three labelled groups with the artwork figures ---------- */
 .dress__formality:empty{display:none}
@@ -1159,7 +1150,6 @@ body.iv-open{overflow:hidden}
   .invite__panel > .dateblock{order:3;margin-top:.7rem}
   .invite__panel > .invite__time{order:4;margin-top:.55rem}
   .invite__panel > .invite__timechip{order:5;margin-top:.1rem}
-  .invite__panel > .invite__rsvp{order:6;margin-top:.9rem;min-height:46px;padding-top:.75rem;padding-bottom:.75rem;font-size:.78rem;letter-spacing:.16em}
   .invite__panel > .invite__request{order:7;margin-top:1.3rem}
   .invite__panel > .invite__artlink{order:8;margin-top:.5rem}
   /* ceremony block, then the reception block, each: mark, name, city.
