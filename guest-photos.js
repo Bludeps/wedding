@@ -48,7 +48,7 @@
   /* JSONP first: it works whatever the browser makes of cross-site
      headers. Plain fetch is the fallback. */
   function loadJson(done) {
-    var base = withAction(listUrl, 'action=list&limit=' + maxPhotos);
+    var base = withAction(listUrl, 'action=list&fresh=1&limit=' + maxPhotos);
     var finished = false;
     var script = null;
     var timer = null;
@@ -82,7 +82,7 @@
 
   function fetchJson(done) {
     if (!window.fetch) { done(new Error('offline')); return; }
-    fetch(withAction(listUrl, 'action=list&limit=' + maxPhotos), { cache: 'no-store' })
+    fetch(withAction(listUrl, 'action=list&fresh=1&limit=' + maxPhotos), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (data) { done(null, data); })
       .catch(function (err) { done(err); });
@@ -121,15 +121,14 @@
   }
 
   function apply(data) {
-    if (!data || !data.photos || !data.photos.length) {
-      if (items.length === 0) { lastSignature = 'empty'; render(); }
-      return;
-    }
-    var signature = data.photos.length + ':' + data.photos[0].id;
+    if (!data || !Array.isArray(data.photos)) return;
+
+    var photos = data.photos.slice(0, maxPhotos);
+    var signature = photos.map(function (p) { return p.id; }).join(':') || 'empty';
     if (signature === lastSignature) return;
     lastSignature = signature;
 
-    items = data.photos.slice(0, maxPhotos).map(function (p) {
+    items = photos.map(function (p) {
       return {
         id: p.id,
         thumb: p.thumb,
