@@ -6,8 +6,10 @@
 .guestphotos .gallery__head{padding-top:clamp(2.4rem,7vw,3.6rem)}
 
 .gp__hashtag{
-  font-family:var(--serif);font-style:italic;font-size:.88rem;line-height:1.5;
-  letter-spacing:.02em;color:var(--gold-text);margin:.7rem auto 0;
+  font-family:var(--serif);
+  font-size:clamp(1.9rem,7.4vw,3.05rem);
+  line-height:1.1;letter-spacing:.01em;
+  color:var(--gold-text);margin:1.15rem -.01em 0 0;
 }
 
 .gp__actions{
@@ -41,3 +43,4 @@
   font-size:clamp(.92rem,3.4vw,1rem);line-height:1.7;
   color:var(--muted);text-align:center;
 }
+
