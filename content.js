@@ -237,6 +237,19 @@ window.WEDDING = {
   ]
   },
 
+  /* ---------- Photos shared by guests (the QR code at the reception) ---------- */
+  guestPhotos: {
+    kicker: "SHARED BY OUR GUESTS",
+    heading: "Photos from the Day",
+    lede: "Every photograph our guests took, gathered in one place. If you were with us, add yours.",
+    /* The upload web app's /exec URL. Leave empty and the whole section hides. */
+    uploadUrl: "https://script.google.com/macros/s/AKfycbxEGHeIMTI0AI47v7saeI6YBhhf-JYPC6PIIkBRmwjCIEMsAmsl3W6tgNXq9fzD4oDYnA/exec",
+    /* Leave empty to use uploadUrl for the list too. */
+    listUrl: "",
+    refreshSeconds: 60,
+    max: 600
+  },
+
   parents: {
     groomLabel: "Parents of the Groom",
     brideLabel: "Parents of the Bride",
@@ -419,3 +432,4 @@ window.WEDDING = {
     subNote: ""
   }
 };
+
