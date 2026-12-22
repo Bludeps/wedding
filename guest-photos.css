@@ -5,6 +5,11 @@
 .guestphotos{background:var(--cream-deep)}
 .guestphotos .gallery__head{padding-top:clamp(2.4rem,7vw,3.6rem)}
 
+.gp__hashtag{
+  font-family:var(--serif);font-style:italic;font-size:.88rem;line-height:1.5;
+  letter-spacing:.02em;color:var(--gold-text);margin:.7rem auto 0;
+}
+
 .gp__actions{
   display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;
   margin:1.5rem 0 0;
