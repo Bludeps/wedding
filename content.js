@@ -268,7 +268,8 @@ window.WEDDING = {
       "MR. ROMEO Q. ENANORIA",
       "MR. RALITO S. CARBAJOSA",
       "MR. ANTONIO PASTETIO",
-      "MR. ALBERTO Q. ENANORIA"
+      "MR. ALBERTO Q. ENANORIA",
+      "MR. JAMES SHANK"
     ],
     right: [
       "MRS. VANISSA E. KORDZIKOWSKI",
@@ -280,7 +281,8 @@ window.WEDDING = {
       "MRS. JULIE SINODIVILA",
       "MRS. ANALIE P. CARBAJOSA",
       "MRS. CHEEREL C. PASTETIO",
-      "MRS. KIM D. ENANORIA"
+      "MRS. KIM D. ENANORIA",
+      "MRS. DEBBIE REFUELA"
     ]
   },
 
@@ -432,4 +434,3 @@ window.WEDDING = {
     subNote: ""
   }
 };
-
