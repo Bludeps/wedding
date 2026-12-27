@@ -269,7 +269,8 @@ window.WEDDING = {
       "MR. RALITO S. CARBAJOSA",
       "MR. ANTONIO PASTETIO",
       "MR. ALBERTO Q. ENANORIA",
-      "MR. JAMES SHANK"
+      "MR. JAMES SHANK",
+      "Judge Richard Abangan"
     ],
     right: [
       "MRS. VANISSA E. KORDZIKOWSKI",
@@ -282,7 +283,8 @@ window.WEDDING = {
       "MRS. ANALIE P. CARBAJOSA",
       "MRS. CHEEREL C. PASTETIO",
       "MRS. KIM D. ENANORIA",
-      "MRS. DEBBIE REFUELA"
+      "MRS. DEBBIE REFUELA",
+      "Dr. Veronica Abangan"
     ]
   },
 
