@@ -264,14 +264,14 @@ window.WEDDING = {
       "MR. VOLTAIRE L. MANUEL",
       "MR. ALLAN M. BABA",
       "MR. ACE JOSEPH A. DINEROS",
-      "Dr. Arthur Q. Enanoria",
+      "DR. ARTHUR Q. ENANORIA",
       "MR. ROMEO Q. ENANORIA",
       "MR. RALITO S. CARBAJOSA",
       "MR. ANTONIO PASTETIO",
       "MR. ALBERTO Q. ENANORIA",
       "Mr. Cresencio Rosales, Jr.",
       "MR. JAMES SHANK",
-      "Judge Richard Abangan"
+      "JUDGE RICHARD ABANGAN"
     ],
     right: [
       "MRS. VANISSA E. KORDZIKOWSKI",
@@ -279,14 +279,14 @@ window.WEDDING = {
       "MRS. ANITA G. MANUEL",
       "MRS. JULIET P. BABA",
       "MRS. GINA V. DINEROS",
-      "Dr. Maria Antonia S. Enanoria",
+      "DR. MARIA ANTONIA S. ENANORIA",
       "MRS. JULIE SINODIVILA",
       "MRS. ANALIE P. CARBAJOSA",
       "MRS. CHEEREL C. PASTETIO",
       "MRS. KIM D. ENANORIA",
       "Mrs. Vanessa Rosales",
       "MRS. DEBBIE REFUELA",
-      "Dr. Veronica Abangan"
+      "DR. VERONICA ABANGAN"
     ]
   },
 
