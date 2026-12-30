@@ -269,7 +269,7 @@ window.WEDDING = {
       "MR. RALITO S. CARBAJOSA",
       "MR. ANTONIO PASTETIO",
       "MR. ALBERTO Q. ENANORIA",
-      "Mr. Crisanto Rosales",
+      "Mr. Cresencio Rosales, Jr.",
       "MR. JAMES SHANK",
       "Judge Richard Abangan"
     ],
