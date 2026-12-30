@@ -606,7 +606,7 @@
         alt: 'Save the Date, back: the verse I have found the one whom my soul loves, beside a photograph of the couple in the pines' },
       { src: 'invitation-3-invitation.webp', w: 1280, h: 896, name: 'The Invitation',
         alt: 'The invitation: Emil and Shannen request the pleasure of your company, January 9, 2027 at nine in the morning, San Carlos Borromeo Cathedral Parish, reception at 10.9 Restobar' },
-      { src: 'invitation-4-parents-and-sponsors.webp?v=4', w: 1280, h: 896, name: 'Parents & Principal Sponsors',
+      { src: 'invitation-4-parents-and-sponsors.webp?v=5', w: 1280, h: 896, name: 'Parents & Principal Sponsors',
         alt: 'Our parents, the thirteen pairs of principal sponsors, and the secondary sponsors for the candles, the veil and the cord' },
       { src: 'invitation-5-entourage.webp', w: 1280, h: 896, name: 'Bridal Entourage',
         alt: 'The bridal entourage: best man and maid of honor, groomsmen and bridesmaids, flower girls, coin bearer, ring bearer and bible bearer' },
