@@ -269,6 +269,7 @@ window.WEDDING = {
       "MR. RALITO S. CARBAJOSA",
       "MR. ANTONIO PASTETIO",
       "MR. ALBERTO Q. ENANORIA",
+      "Mr. Crisanto Rosales",
       "MR. JAMES SHANK",
       "Judge Richard Abangan"
     ],
@@ -283,6 +284,7 @@ window.WEDDING = {
       "MRS. ANALIE P. CARBAJOSA",
       "MRS. CHEEREL C. PASTETIO",
       "MRS. KIM D. ENANORIA",
+      "Mrs. Vanessa Rosales",
       "MRS. DEBBIE REFUELA",
       "Dr. Veronica Abangan"
     ]
